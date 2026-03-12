@@ -309,16 +309,326 @@
   }
   .sync-dot.offline { background: #E74C3C; box-shadow: 0 0 6px rgba(231,76,60,0.5); }
 
+
+  /* Bonus Chore Board */
+  .bonus-board {
+    background: linear-gradient(145deg, rgba(242,153,74,0.08), rgba(230,126,34,0.06));
+    border: 1px solid rgba(242,153,74,0.2); border-radius: 20px;
+    padding: 20px; margin-bottom: 24px;
+  }
+  .bonus-board-title {
+    font-family: 'Fredoka One', cursive; font-size: 17px; color: #F2994A;
+    display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+  }
+  .bonus-board-sub { font-size: 11px; opacity: 0.45; margin-bottom: 14px; }
+  .bonus-task-list { display: flex; flex-direction: column; gap: 8px; }
+  .bonus-task-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    border-radius: 12px; padding: 12px 14px; width: 100%; text-align: left;
+    background: rgba(255,255,255,0.04); border: 1.5px solid rgba(242,153,74,0.2);
+    color: #e8e8f0; transition: all 0.2s;
+  }
+  .bonus-task-btn:hover:not(:disabled) { background: rgba(242,153,74,0.12); border-color: rgba(242,153,74,0.4); transform: scale(1.01); }
+  .bonus-task-btn:disabled { opacity: 0.45; cursor: default; }
+  .bonus-task-btn .bt-left { display: flex; align-items: center; gap: 10px; }
+  .bonus-task-btn .bt-emoji { font-size: 20px; }
+  .bonus-task-btn .bt-name { font-size: 14px; font-weight: 600; }
+  .bonus-task-btn .bt-mins { font-family: 'Fredoka One', cursive; font-size: 14px; color: #F2994A; }
+  .bonus-task-btn .bt-badge {
+    font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.06); border-radius: 6px; padding: 3px 8px; white-space: nowrap;
+  }
+  .bonus-task-btn.claimed-by-me { background: rgba(39,174,96,0.1); border-color: rgba(39,174,96,0.3); opacity: 0.7; }
+  .bonus-task-btn.claimed-by-me .bt-badge { color: #27AE60; background: rgba(39,174,96,0.15); }
+  .bonus-empty { text-align: center; font-size: 13px; opacity: 0.35; padding: 12px 0; }
+
+
+  /* Unified task management board */
+  .mgmt-task-board { margin-bottom: 8px; }
+  .mgmt-task-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 10px 14px; margin-bottom: 6px; font-size: 14px;
+    gap: 8px;
+  }
+  .mgmt-task-row.is-deleted { opacity: 0.35; border-style: dashed; }
+  .mgmt-task-row .mtr-info { flex: 1; min-width: 0; }
+  .mgmt-task-row .mtr-name { font-weight: 600; font-size: 14px; }
+  .mgmt-task-row .mtr-inst { font-size: 11px; opacity: 0.45; font-style: italic; margin-top: 2px; }
+  .mgmt-task-row .mtr-mins { font-family: 'Fredoka One', cursive; color: #27AE60; font-size: 13px; white-space: nowrap; }
+  .mtr-del {
+    background: rgba(231,76,60,0.15); border: 1px solid rgba(231,76,60,0.3);
+    border-radius: 6px; color: #E74C3C; padding: 4px 10px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .mtr-restore {
+    background: rgba(39,174,96,0.15); border: 1px solid rgba(39,174,96,0.3);
+    border-radius: 6px; color: #27AE60; padding: 4px 10px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+
+
+  /* Whiteboard */
+  .wb-view { padding-bottom: 40px; }
+  .wb-header { text-align: center; margin-bottom: 20px; }
+  .wb-header-title { font-family: 'Fredoka One', cursive; font-size: 22px; color: #e8e8f0; }
+  .wb-header-sub { font-size: 12px; opacity: 0.4; margin-top: 4px; }
+  .wb-notes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; min-height: 40px; }
+  .wb-note {
+    border-radius: 14px; padding: 14px 16px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    animation: wbPop 0.25s ease;
+  }
+  @keyframes wbPop { from { opacity:0; transform:scale(0.96) translateY(4px); } to { opacity:1; transform:none; } }
+  .wb-note.dad-note {
+    background: linear-gradient(135deg, rgba(45,156,219,0.15), rgba(45,156,219,0.08));
+    border: 1px solid rgba(45,156,219,0.25);
+  }
+  .wb-note.kid-note { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+  .wb-note-body { flex: 1; min-width: 0; }
+  .wb-note-author { font-size: 11px; font-weight: 700; opacity: 0.5; margin-bottom: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .wb-note-text { font-size: 15px; line-height: 1.5; color: #e8e8f0; white-space: pre-wrap; word-break: break-word; }
+  .wb-note-time { font-size: 10px; opacity: 0.3; margin-top: 6px; }
+  .wb-note-del { background: none; border: none; color: rgba(231,76,60,0.5); font-size: 16px; padding: 2px 4px; cursor: pointer; flex-shrink: 0; line-height: 1; transition: color 0.2s; }
+  .wb-note-del:hover { color: #E74C3C; }
+  .wb-empty { text-align: center; opacity: 0.3; font-size: 14px; padding: 30px 0; }
+  .wb-compose { background: rgba(255,255,255,0.04); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 14px; }
+  .wb-compose textarea { width: 100%; background: none; border: none; outline: none; resize: none; color: #e8e8f0; font-size: 15px; font-family: inherit; line-height: 1.5; min-height: 70px; box-sizing: border-box; }
+  .wb-compose textarea::placeholder { opacity: 0.35; }
+  .wb-compose-footer { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .wb-post-btn { background: linear-gradient(135deg, #2D9CDB, #27AE60); border: none; border-radius: 10px; color: white; font-family: 'Fredoka One', cursive; font-size: 15px; padding: 8px 22px; cursor: pointer; transition: opacity 0.2s; }
+  .wb-post-btn:hover { opacity: 0.85; }
+  .wb-parent-kid-notes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+
+  .day-notes-section { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07); }
+  .day-notes-title { font-size: 11px; font-weight: 700; opacity: 0.4; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .day-note-entry { border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; font-size: 14px; line-height: 1.5; }
+  .day-note-entry.dad-note { background: rgba(45,156,219,0.1); border: 1px solid rgba(45,156,219,0.2); }
+  .day-note-entry.kid-note { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+  .day-note-entry .dne-author { font-size: 10px; font-weight: 700; opacity: 0.45; text-transform: uppercase; margin-bottom: 3px; }
+  .day-note-entry .dne-text { color: #e8e8f0; white-space: pre-wrap; word-break: break-word; }
+
+
+  .profile-card.parent-user { border-color: rgba(155,89,182,0.3); }
+  .profile-card.parent-user:hover { border-color: #9B59B6; background: rgba(155,89,182,0.1); }
+  .profile-card .pname-sub { font-size: 11px; opacity: 0.4; margin-top: 2px; }
+  .perm-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
+  .perm-row:last-child { border-bottom: none; }
+  .perm-toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+  .perm-toggle input { opacity: 0; width: 0; height: 0; }
+  .perm-slider { position: absolute; inset: 0; background: rgba(255,255,255,0.1); border-radius: 22px; cursor: pointer; transition: 0.2s; }
+  .perm-slider:before { content:''; position: absolute; width: 16px; height: 16px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.2s; }
+  .perm-toggle input:checked + .perm-slider { background: #9B59B6; }
+  .perm-toggle input:checked + .perm-slider:before { transform: translateX(18px); }
+  .parent-acct-item { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .pai-info { flex: 1; }
+  .pai-name { font-weight: 700; font-size: 14px; }
+  .pai-role { font-size: 11px; opacity: 0.4; margin-top: 2px; }
+  .pai-actions { display: flex; gap: 8px; }
+  .pai-edit { background: rgba(45,156,219,0.15); border: 1px solid rgba(45,156,219,0.3); border-radius: 8px; color: #2D9CDB; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .pai-del { background: rgba(231,76,60,0.15); border: 1px solid rgba(231,76,60,0.3); border-radius: 8px; color: #E74C3C; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .parent-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .parent-modal-box { background: #1a1a2e; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 24px; width: 100%; max-width: 360px; max-height: 90vh; overflow-y: auto; }
+  .parent-modal-box h3 { font-family: 'Fredoka One', cursive; font-size: 20px; margin-bottom: 16px; }
+  .pm-field { margin-bottom: 14px; }
+  .pm-label { font-size: 12px; opacity: 0.5; margin-bottom: 6px; }
+  .parent-modal-box input[type=text], .parent-modal-box input[type=number] { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: #e8e8f0; padding: 10px 12px; font-size: 14px; box-sizing: border-box; }
+  .parent-modal-footer { display: flex; gap: 10px; margin-top: 20px; }
+  .pm-save { flex: 1; background: #9B59B6; border: none; border-radius: 10px; color: white; font-family: 'Fredoka One', cursive; font-size: 16px; padding: 12px; cursor: pointer; }
+  .pm-cancel { background: rgba(255,255,255,0.08); border: none; border-radius: 10px; color: rgba(255,255,255,0.5); font-size: 14px; padding: 12px 16px; cursor: pointer; }
+
+  /* ── Auth screen ── */
+  .auth-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+  .auth-box { width: 100%; max-width: 380px; }
+  .auth-logo { font-family: 'Fredoka One', cursive; font-size: 36px; text-align: center; margin-bottom: 4px; }
+  .auth-sub { text-align: center; font-size: 14px; opacity: 0.45; margin-bottom: 32px; }
+  .auth-tabs { display: flex; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 4px; margin-bottom: 24px; }
+  .auth-tab { flex: 1; padding: 9px; text-align: center; font-size: 14px; font-weight: 700; border-radius: 9px; cursor: pointer; transition: 0.2s; color: rgba(255,255,255,0.4); border: none; background: none; }
+  .auth-tab.active { background: rgba(155,89,182,0.3); color: #e8e8f0; }
+  .auth-field { margin-bottom: 14px; }
+  .auth-field label { display: block; font-size: 12px; opacity: 0.5; margin-bottom: 6px; }
+  .auth-field input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; color: #e8e8f0; padding: 12px 14px; font-size: 15px; box-sizing: border-box; outline: none; transition: border 0.2s; }
+  .auth-field input:focus { border-color: #9B59B6; }
+  .auth-btn { width: 100%; padding: 14px; background: #9B59B6; border: none; border-radius: 12px; color: white; font-family: 'Fredoka One', cursive; font-size: 18px; cursor: pointer; margin-bottom: 12px; transition: opacity 0.2s; }
+  .auth-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .auth-divider { display: flex; align-items: center; gap: 10px; margin: 4px 0 12px; opacity: 0.3; font-size: 12px; }
+  .auth-divider::before, .auth-divider::after { content:''; flex:1; height:1px; background: rgba(255,255,255,0.2); }
+  .auth-google { width: 100%; padding: 13px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; color: #e8e8f0; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.2s; }
+  .auth-google:hover { background: rgba(255,255,255,0.12); }
+  .auth-error { color: #E74C3C; font-size: 13px; text-align: center; margin-top: 8px; min-height: 20px; }
+  .auth-invite-toggle { text-align: center; margin-top: 20px; font-size: 13px; opacity: 0.5; cursor: pointer; }
+  .auth-invite-toggle span { color: #9B59B6; font-weight: 700; cursor: pointer; }
+  .invite-field { margin-top: 16px; padding: 16px; background: rgba(155,89,182,0.08); border: 1px solid rgba(155,89,182,0.2); border-radius: 12px; }
+  .invite-field label { font-size: 12px; opacity: 0.5; margin-bottom: 6px; display: block; }
+  .invite-field input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: #e8e8f0; padding: 10px 12px; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; box-sizing: border-box; text-align: center; font-weight: 700; }
+  /* Invite code display in parent dashboard */
+  .invite-code-box { background: rgba(155,89,182,0.1); border: 1px solid rgba(155,89,182,0.25); border-radius: 14px; padding: 16px 20px; margin-top: 8px; }
+  .icb-code { font-family: 'Fredoka One', cursive; font-size: 32px; letter-spacing: 6px; color: #9B59B6; text-align: center; margin: 8px 0; }
+  .icb-hint { font-size: 12px; opacity: 0.4; text-align: center; }
+  .icb-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .icb-copy { flex:1; background: rgba(155,89,182,0.2); border: 1px solid rgba(155,89,182,0.3); border-radius: 8px; color: #9B59B6; font-weight: 700; font-size: 13px; padding: 8px; cursor: pointer; }
+  .icb-regen { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: rgba(255,255,255,0.4); font-size: 12px; padding: 8px 12px; cursor: pointer; }
+
+  /* ── Admin dashboard ── */
+  .admin-screen { min-height: 100vh; padding: 24px 16px; max-width: 600px; margin: 0 auto; }
+  .admin-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .admin-header h1 { font-family: 'Fredoka One', cursive; font-size: 26px; }
+  .admin-signout { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: rgba(255,255,255,0.5); font-size: 13px; padding: 7px 14px; cursor: pointer; }
+  .admin-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 24px; }
+  .admin-stat { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; text-align: center; }
+  .admin-stat-num { font-family: 'Fredoka One', cursive; font-size: 28px; color: #9B59B6; }
+  .admin-stat-label { font-size: 11px; opacity: 0.4; margin-top: 2px; }
+  .admin-search { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; color: #e8e8f0; padding: 11px 14px; font-size: 14px; box-sizing: border-box; margin-bottom: 16px; outline: none; }
+  .family-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; transition: border-color 0.2s; }
+  .family-card:hover { border-color: rgba(155,89,182,0.4); }
+  .fc-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .fc-meta { font-size: 12px; opacity: 0.4; display: flex; gap: 12px; flex-wrap: wrap; }
+  .fc-badge { display: inline-block; background: rgba(39,174,96,0.15); border: 1px solid rgba(39,174,96,0.3); color: #27AE60; font-size: 10px; font-weight: 700; border-radius: 6px; padding: 2px 7px; margin-left: 8px; vertical-align: middle; }
+  .fc-badge.inactive { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); }
+  .admin-empty { text-align: center; opacity: 0.3; padding: 40px 0; font-size: 14px; }
+  .admin-loading { text-align: center; opacity: 0.4; padding: 30px; }
+  .auth-btn.family-access-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); margin-top: 4px; }
+  .auth-btn.family-access-btn:hover { background: rgba(255,255,255,0.1); }
+
+  /* ── Kid access links ── */
+  .kid-link-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  .kid-link-box h4 { font-size: 14px; font-weight: 700; margin: 0 0 10px 0; }
+  .kid-link-row { display: flex; gap: 8px; align-items: center; }
+  .kid-link-url { flex: 1; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; color: rgba(255,255,255,0.5); font-size: 11px; padding: 7px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kid-link-btn { background: #9B59B6; border: none; border-radius: 8px; color: white; font-size: 12px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+  .kid-link-btn.secondary { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
   .hidden { display: none !important; }
   @media (hover: hover) {
     .task-btn:not(:disabled):hover { transform: scale(1.02); }
     .header-btn:hover { background: rgba(255,255,255,0.12); }
+  }
+
+  /* Task inner layout */
+  .task-inner { display: flex; flex-direction: column; }
+
+  /* Task detail bottom sheet */
+  .task-detail-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
+    display: flex; align-items: flex-end; justify-content: center; z-index: 150; padding: 0;
+  }
+  .task-detail-sheet {
+    background: linear-gradient(160deg, #1a1a3e, #24243e);
+    border-radius: 24px 24px 0 0; padding: 28px 24px 40px;
+    width: 100%; max-width: 480px;
+    border: 1px solid rgba(255,255,255,0.1); border-bottom: none;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .task-detail-sheet .tds-emoji { text-align: center; font-size: 40px; margin-bottom: 8px; }
+  .task-detail-sheet .tds-name {
+    font-family: 'Fredoka One', cursive; font-size: 20px; text-align: center; margin-bottom: 4px;
+  }
+  .task-detail-sheet .tds-reward {
+    text-align: center; font-size: 14px; color: #27AE60; font-weight: 700; margin-bottom: 20px;
+  }
+  .task-detail-sheet .tds-instructions {
+    background: rgba(45,156,219,0.1); border: 1px solid rgba(45,156,219,0.25);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; font-size: 14px; line-height: 1.5;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .task-detail-sheet .tds-inst-icon { font-size: 18px; flex-shrink: 0; }
+  .task-detail-sheet .tds-btns { display: flex; gap: 10px; }
+  .task-detail-sheet .tds-confirm {
+    flex: 1; padding: 14px; border-radius: 12px; border: none; font-size: 15px; font-weight: 700;
+    color: #fff; background: linear-gradient(135deg, #27AE60, #2ECC71);
+    box-shadow: 0 4px 14px rgba(39,174,96,0.3);
+  }
+  .task-detail-sheet .tds-cancel {
+    padding: 14px 20px; border-radius: 12px; font-size: 15px; font-weight: 700;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5);
+  }
+
+  /* Note in history */
+  .note-pill {
+    display: inline-block; background: rgba(155,89,182,0.15);
+    border: 1px solid rgba(155,89,182,0.3); border-radius: 6px;
+    padding: 3px 8px; font-size: 11px; color: #c39bd3; margin-top: 4px; font-style: italic;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .note-pill:hover { background: rgba(155,89,182,0.25); }
+  .note-pill::before { content: "✏️ "; font-style: normal; }
+  .note-add-link {
+    font-size: 11px; color: rgba(155,89,182,0.6); cursor: pointer; margin-top: 4px;
+    display: inline-block; padding: 2px 0;
+  }
+  .note-add-link:hover { color: #c39bd3; }
+
+  /* Note edit inline */
+  .note-edit-wrap { margin-top: 6px; display: flex; gap: 6px; align-items: center; }
+  .note-edit-input {
+    flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(155,89,182,0.4);
+    border-radius: 8px; padding: 6px 10px; color: #e8e8f0; font-size: 12px;
+    font-family: inherit; outline: none;
+  }
+  .note-edit-input:focus { border-color: rgba(155,89,182,0.7); }
+  .note-save-btn {
+    background: rgba(155,89,182,0.3); border: 1px solid rgba(155,89,182,0.5);
+    border-radius: 8px; color: #c39bd3; padding: 6px 12px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .note-clear-btn {
+    background: rgba(231,76,60,0.15); border: 1px solid rgba(231,76,60,0.3);
+    border-radius: 8px; color: #E74C3C; padding: 6px 10px; font-size: 12px; font-weight: 700;
   }
 </style>
 </head>
 <body>
 
 <!-- LOADING -->
+
+<!-- ADMIN SCREEN -->
+<div id="screen-admin" class="hidden">
+  <div class="admin-screen">
+    <div class="admin-header">
+      <h1>🛡 Admin</h1>
+      <div style="display:flex;gap:8px;">
+        <button class="admin-signout" onclick="switchToFamilyApp()">👨‍👩‍👧 My Family</button>
+        <button class="admin-signout" onclick="signOut()">Sign Out</button>
+      </div>
+    </div>
+    <div class="admin-stats">
+      <div class="admin-stat"><div class="admin-stat-num" id="stat-families">—</div><div class="admin-stat-label">Families</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="stat-active">—</div><div class="admin-stat-label">Active 7d</div></div>
+      <div class="admin-stat"><div class="admin-stat-num" id="stat-new">—</div><div class="admin-stat-label">New 30d</div></div>
+    </div>
+    <input class="admin-search" id="admin-search" placeholder="🔍 Search by family name or email..." oninput="renderFamilyList()">
+    <div id="admin-family-list"><div class="admin-loading">Loading families…</div></div>
+  </div>
+</div>
+
+<!-- AUTH SCREEN -->
+<div id="screen-auth" class="auth-screen hidden">
+  <div class="auth-box">
+    <div class="auth-logo">🏆 Family Quest</div>
+    <div class="auth-sub">Track chores, earn rewards, level up together</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+      <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+    </div>
+    <div id="auth-form">
+      <div class="auth-field"><label>Email</label><input type="email" id="auth-email" placeholder="you@email.com" autocomplete="email"></div>
+      <div class="auth-field"><label>Password</label><input type="password" id="auth-password" placeholder="••••••••" autocomplete="current-password"></div>
+      <div class="auth-field hidden" id="auth-name-field"><label>Family Name (e.g. "The Smiths")</label><input type="text" id="auth-family-name" placeholder="The _____ Family" maxlength="40"></div>
+      <div class="invite-field hidden" id="auth-invite-field">
+        <label>Have an invite code? Enter it to join a family instead of creating your own.</label>
+        <input type="text" id="auth-invite-code" placeholder="XXXXXX" maxlength="6">
+      </div>
+      <button class="auth-btn" id="auth-submit-btn" onclick="authSubmit()">Sign In</button>
+    </div>
+    <div class="auth-divider">or</div>
+    <button class="auth-google" onclick="authGoogle()">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>
+      Continue with Google
+    </button>
+    <div class="auth-error" id="auth-error"></div>
+    <div class="auth-invite-toggle" id="invite-toggle" onclick="toggleInviteField()">
+      Joining an existing family? <span>Enter invite code</span>
+    </div>
+  </div>
+</div>
+
 <div id="screen-loading" class="loading-screen">
   <h1>Family Quest</h1>
   <div class="spinner"></div>
@@ -328,26 +638,13 @@
 <div id="screen-profiles" class="profile-screen hidden">
   <h1>Family Quest</h1>
   <p class="sub">Who's checking in?</p>
-  <div class="profile-cards">
-    <div class="profile-card cooper" onclick="selectProfile('cooper')">
-      <div class="avatar">🎮</div>
-      <div class="pname">Cooper</div>
-    </div>
-    <div class="profile-card haylee" onclick="selectProfile('haylee')">
-      <div class="avatar">⭐</div>
-      <div class="pname">Haylee</div>
-    </div>
-    <div class="profile-card parent" onclick="selectProfile('parent')">
-      <div class="avatar">🔒</div>
-      <div class="pname">Dad</div>
-    </div>
-  </div>
+  <div class="profile-cards" id="profile-cards"></div>
 </div>
 
 <!-- PIN -->
 <div id="pin-overlay" class="pin-overlay hidden">
   <div class="pin-box">
-    <h2>🔒 Parent Access</h2>
+    <h2>🔒 <span id="pin-who-label">Parent</span> Access</h2>
     <p id="pin-prompt">Enter your 4-digit PIN</p>
     <div class="pin-dots" id="pin-dots">
       <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
@@ -366,9 +663,11 @@
     </div>
     <div class="header-btns">
       <button class="header-btn active" id="btn-tracker" onclick="showTab('tracker')">🎯 Tasks</button>
+      <button class="header-btn" id="btn-bonus" onclick="showTab('bonus')">⚡ Bonus</button>
       <button class="header-btn" id="btn-calendar" onclick="showTab('calendar')">📅 History</button>
+      <button class="header-btn" id="btn-whiteboard" onclick="showTab('whiteboard')">📋 Board</button>
       <button class="header-btn" id="btn-newday" onclick="resetDay()">🌅 New Day</button>
-      <button class="header-btn" onclick="logout()">👤 Switch</button>
+      <button class="header-btn" id="admin-switch-btn" style="display:none" onclick="switchToAdmin()">🛡 Admin</button><button class="header-btn" onclick="signOut()">🚪 Sign Out</button>
     </div>
   </div>
   <div class="main">
@@ -405,12 +704,20 @@
         <button class="bank-history-btn" onclick="openBankHistory()">View History</button>
       </div>
 
-      <div class="today-section hidden" id="today-section">
+    <div class="today-section hidden" id="today-section">
         <h3>Today's Wins</h3>
         <div class="today-tags" id="today-tags"></div>
       </div>
       <div class="cat-tabs" id="cat-tabs"></div>
       <div class="task-list" id="task-list"></div>
+    </div>
+    <!-- BONUS CHORE BOARD -->
+    <div id="view-bonus" class="hidden">
+      <div class="bonus-board" id="bonus-board-wrap" style="margin-bottom:0">
+        <div class="bonus-board-title">⚡ Bonus Chore Board</div>
+        <div class="bonus-board-sub">First come, first served — claims stay until reset</div>
+        <div class="bonus-task-list" id="bonus-task-list"></div>
+      </div>
     </div>
     <!-- KID CALENDAR -->
     <div id="view-calendar" class="hidden">
@@ -421,6 +728,20 @@
       </div>
       <div class="cal-grid" id="cal-grid"></div>
       <div id="day-detail-wrap"></div>
+    </div>
+    <!-- WHITEBOARD -->
+    <div id="view-whiteboard" class="hidden wb-view">
+      <div class="wb-header">
+        <div class="wb-header-title" id="wb-title">📋 Our Board</div>
+        <div class="wb-header-sub">Notes, plans, and messages</div>
+      </div>
+      <div class="wb-notes" id="wb-notes"></div>
+      <div class="wb-compose">
+        <textarea id="wb-input" placeholder="Write a note, a plan, I love you... ✏️" maxlength="400"></textarea>
+        <div class="wb-compose-footer">
+          <button class="wb-post-btn" onclick="postWbNote()">Post ✓</button>
+        </div>
+      </div>
     </div>
     <!-- PARENT DASHBOARD -->
     <div id="view-parent" class="hidden">
@@ -433,6 +754,53 @@
         <div id="parent-summaries"></div>
       </div>
 
+
+      <!-- Kid Access Links -->
+      <div class="mgmt-section">
+        <div class="mgmt-section-title">📱 Kid Device Links</div>
+        <p style="font-size:13px;opacity:0.5;margin:0 0 12px 0">Send these links to your kids' devices — they open the app directly into that child's profile, no login needed.</p>
+        <div id="kid-links-container"></div>
+      </div>
+
+      <!-- Invite Code -->
+      <div class="parent-section" id="invite-section">
+        <h3>🔗 Family Invite Code</h3>
+        <p style="font-size:13px;opacity:0.5;margin-bottom:12px">Share this code with another parent so they can join your family's app.</p>
+        <div id="invite-code-display"></div>
+      </div>
+      <!-- Parent Accounts -->
+      <div class="parent-section">
+        <h3>👥 Parent Accounts</h3>
+        <p style="font-size:13px;opacity:0.5;margin-bottom:16px">Add other parents with their own PIN and custom permissions. Your main PIN always has full access.</p>
+        <div id="parent-acct-list"></div>
+        <button class="add-btn" onclick="openParentModal()">+ Add Parent</button>
+      </div>
+      <!-- Whiteboard Management -->
+      <div class="parent-section">
+        <h3>📋 Whiteboards</h3>
+        <p style="font-size:13px;opacity:0.5;margin-bottom:16px">Leave notes, plans, or messages for each kid. Kids can add their own notes but can't delete yours.</p>
+        <div class="mgmt-kid-toggle" id="wb-parent-kid-toggle"></div>
+        <div id="wb-parent-notes" class="wb-parent-kid-notes" style="margin-top:12px"></div>
+        <div class="wb-compose" style="margin-top:8px">
+          <textarea id="wb-parent-input" placeholder="Write something for them... 💙" maxlength="400" style="width:100%;background:none;border:none;outline:none;resize:none;color:#e8e8f0;font-size:14px;font-family:inherit;line-height:1.5;min-height:60px;box-sizing:border-box"></textarea>
+          <div class="wb-compose-footer"><button class="wb-post-btn" onclick="postWbParentNote()">Post ✓</button></div>
+        </div>
+      </div>
+      <!-- Bonus Board Management -->
+      <div class="parent-section">
+        <h3>⚡ Bonus Chore Board</h3>
+        <p style="font-size:13px;opacity:0.5;margin-bottom:16px">Claims persist until you reset. Use the button below whenever you want to clear the board and start fresh.</p>
+        <button class="add-btn" onclick="resetBonusBoard()" style="margin-bottom:20px">🔄 Reset Board Now</button>
+        <div class="mgmt-label">Add a Bonus Chore</div>
+        <div class="add-row">
+          <input type="text" class="add-input small" id="bonus-custom-emoji" placeholder="🏠" maxlength="2" style="width:54px;flex:none;text-align:center">
+          <input type="text" class="add-input" id="bonus-custom-name" placeholder="Chore name" maxlength="50">
+          <input type="number" class="add-input small" id="bonus-custom-mins" placeholder="Min" min="1">
+          <button class="add-btn green" onclick="addBonusCustomChore()">+ Add</button>
+        </div>
+        <div class="mgmt-label">All Bonus Chores</div>
+        <div id="bonus-custom-list"></div>
+      </div>
       <!-- Direct Add / Subtract Time & Money -->
       <div class="parent-section">
         <h3>➕ Add or Remove Time & Money</h3>
@@ -451,14 +819,17 @@
         </div>
       </div>
 
-      <!-- Custom Task Management -->
+      <!-- Unified Task Management -->
       <div class="parent-section">
-        <h3>🛠️ Manage Custom Tasks</h3>
+        <h3>🛠️ Manage Tasks</h3>
         <div class="mgmt-kid-toggle" id="task-kid-toggle"></div>
-        <div class="mgmt-label">Add a Custom Task</div>
+        <div class="mgmt-label">Add a New Task</div>
         <div class="add-row">
           <input type="text" class="add-input" id="custom-task-name" placeholder="Task name" maxlength="50">
           <input type="number" class="add-input small" id="custom-task-mins" placeholder="Min" min="1">
+        </div>
+        <div class="add-row">
+          <input type="text" class="add-input" id="custom-task-instructions" placeholder="Instructions for kid (optional)" maxlength="120">
         </div>
         <div class="add-row">
           <select id="custom-task-cat">
@@ -469,8 +840,14 @@
           </select>
           <button class="add-btn" onclick="addCustomTask()">+ Add Task</button>
         </div>
-        <div class="mgmt-label">Custom Tasks</div>
-        <div id="custom-task-list"></div>
+        <div class="mgmt-label">🧹 Chores</div>
+        <div id="task-list-chores" class="mgmt-task-board"></div>
+        <div class="mgmt-label">📚 School &amp; Learning</div>
+        <div id="task-list-school" class="mgmt-task-board"></div>
+        <div class="mgmt-label">☀️ Outside &amp; Active</div>
+        <div id="task-list-outside" class="mgmt-task-board"></div>
+        <div class="mgmt-label">⭐ Bonus &amp; Character</div>
+        <div id="task-list-bonus" class="mgmt-task-board"></div>
       </div>
 
       <!-- Custom Reward Management -->
@@ -522,127 +899,40 @@
   </div>
 </div>
 
-<!-- DEMO MODE BANNER -->
-<style>
-  .demo-banner {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
-    background: linear-gradient(135deg, rgba(242,153,74,0.95), rgba(230,126,34,0.95));
-    color: #fff; text-align: center; padding: 10px 16px;
-    font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700;
-    letter-spacing: 0.3px; backdrop-filter: blur(4px);
-    border-top: 1px solid rgba(255,255,255,0.2);
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-  }
-  .demo-banner .demo-pill {
-    background: rgba(255,255,255,0.25); border-radius: 20px; padding: 2px 10px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
-  }
-  .main { padding-bottom: 120px !important; }
-</style>
-<div class="demo-banner">
-  <span class="demo-pill">DEMO</span>
-  Sample data only — no changes are saved &nbsp;·&nbsp; Parent PIN: <strong>1234</strong>
+<!-- Task Detail Sheet (tap to see instructions + confirm complete) -->
+<div class="task-detail-overlay hidden" id="task-detail-overlay" onclick="cancelTaskDetail()">
+  <div class="task-detail-sheet" onclick="event.stopPropagation()">
+    <div class="tds-emoji" id="tds-emoji"></div>
+    <div class="tds-name" id="tds-name"></div>
+    <div class="tds-reward" id="tds-reward"></div>
+    <div class="tds-instructions hidden" id="tds-instructions">
+      <span class="tds-inst-icon">📋</span>
+      <span id="tds-instructions-text"></span>
+    </div>
+    <div class="tds-btns">
+      <button class="tds-cancel" onclick="cancelTaskDetail()">Cancel</button>
+      <button class="tds-confirm" onclick="confirmTaskDetail()">✓ Mark Complete</button>
+    </div>
+  </div>
 </div>
 
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
 <script>
-// ===== DEMO MODE — No Firebase, all data in memory =====
-
-// Build realistic sample daily logs for the past 14 days
-function buildSampleLog(tasks) {
-  const log = {};
-  const today = new Date();
-  const taskKeys = Object.entries(tasks);
-  for (let i = 1; i <= 14; i++) {
-    const d = new Date(today); d.setDate(d.getDate() - i);
-    const key = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-    if (i % 7 === 0) continue; // skip one day per week for realism
-    const picks = taskKeys.sort(()=>Math.random()-0.5).slice(0, 2+Math.floor(Math.random()*3));
-    log[key] = picks.map(([cat, taskArr]) => {
-      const t = taskArr[Math.floor(Math.random()*taskArr.length)];
-      return { id: t.id, label: t.label, minutes: t.minutes, category: cat, timestamp: (7+Math.floor(Math.random()*4))+":"+(Math.random()>.5?"30":"00")+" PM" };
-    });
-  }
-  return log;
-}
-
-const cooperTasks = {
-  chores: [{id:"make-bed",label:"Make bed",minutes:10},{id:"clean-room",label:"Clean room",minutes:15},{id:"dishes",label:"Help with dishes",minutes:10}],
-  school: [{id:"homework-done",label:"Homework completed",minutes:20},{id:"good-school-day",label:"Good report from school",minutes:30}],
-  outside: [{id:"outside-60",label:"Play outside 1 hour",minutes:30},{id:"bike-ride",label:"Bike ride",minutes:20}],
-  bonus: [{id:"kind-act",label:"Act of kindness",minutes:10},{id:"no-reminders",label:"Did chores without reminders",minutes:10}]
-};
-const hayleeTasks = {
-  chores: [{id:"make-bed",label:"Make bed",minutes:10},{id:"laundry",label:"Put away laundry",minutes:10},{id:"feed-pet",label:"Feed pet / help with pet",minutes:5}],
-  school: [{id:"homework-done",label:"Homework completed",minutes:20},{id:"practice-skill",label:"Practice a skill (math, writing)",minutes:15}],
-  outside: [{id:"outside-30",label:"Play outside 30 min",minutes:15},{id:"family-activity",label:"Family outdoor activity",minutes:20}],
-  bonus: [{id:"helped-sibling",label:"Helped sibling without being asked",minutes:15},{id:"good-attitude",label:"Great attitude all day",minutes:15}]
-};
-
-const cooperLog = buildSampleLog(cooperTasks);
-const haylee_log = buildSampleLog(hayleeTasks);
-
-// Add today's activity for Cooper
-const todayStr = new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0")+"-"+String(new Date().getDate()).padStart(2,"0");
-cooperLog[todayStr] = [
-  { id:"make-bed", label:"Make bed", minutes:10, category:"chores", timestamp:"8:00 AM" },
-  { id:"homework-done", label:"Homework completed", minutes:20, category:"school", timestamp:"4:15 PM" }
-];
-haylee_log[todayStr] = [
-  { id:"make-bed", label:"Make bed", minutes:10, category:"chores", timestamp:"8:10 AM" }
-];
-
-// Demo data store
-const _demoData = {
-  cooper: {
-    totalMinutes: 75,
-    completedToday: [
-      { id:"make-bed", label:"Make bed", minutes:10, category:"chores", timestamp:"8:00 AM" },
-      { id:"homework-done", label:"Homework completed", minutes:20, category:"school", timestamp:"4:15 PM" }
-    ],
-    dailyLog: cooperLog,
-    redeemLog: {},
-    pendingRedemptions: [],
-    lastDate: todayStr,
-    streakDays: 6,
-    bankBalance: 4.50,
-    bankHistory: [
-      { amount: 3.00, date: todayStr, label: "$3.00 added by Dad", id: 1 },
-      { amount: 1.50, date: todayStr, label: "$1.50 added by Dad", id: 2 }
-    ],
-    customTasks: [],
-    customRewards: []
-  },
-  haylee: {
-    totalMinutes: 40,
-    completedToday: [
-      { id:"make-bed", label:"Make bed", minutes:10, category:"chores", timestamp:"8:10 AM" }
-    ],
-    dailyLog: haylee_log,
-    redeemLog: {},
-    pendingRedemptions: [
-      { id:"pr-demo-1", label:"Movie Night Pick 🍿", minutes:90, emoji:"🍿", requestedAt: new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}) }
-    ],
-    lastDate: todayStr,
-    streakDays: 4,
-    bankBalance: 2.00,
-    bankHistory: [
-      { amount: 2.00, date: todayStr, label: "$2.00 added by Dad", id: 3 }
-    ],
-    customTasks: [],
-    customRewards: []
-  }
-};
-const _demoConfig = { parentPin: "1234" };
-
-// Stub out Firebase db with no-ops
-const db = {
-  collection: () => ({
-    doc: () => ({
-      get: () => Promise.resolve({ exists: false, data: () => ({}) }),
-      set: () => Promise.resolve(),
-      onSnapshot: () => { return () => {}; }
-    })
-  })
-};
+// ===== FIREBASE INIT =====
+firebase.initializeApp({
+  apiKey: "AIzaSyCNr1cvubgKvDpnWw5Vj_hpssb6IqqKsxo",
+  authDomain: "family-quest-ea3fd.firebaseapp.com",
+  projectId: "family-quest-ea3fd",
+  storageBucket: "family-quest-ea3fd.firebasestorage.app",
+  messagingSenderId: "722774012262",
+  appId: "1:722774012262:web:2be0d9cead93a8569a18a7"
+});
+const db = firebase.firestore();
+try { db.enablePersistence({ synchronizeTabs: true }).catch(()=>{}); } catch(e) {}
 
 // ===== CONSTANTS =====
 const KIDS_META = {
@@ -708,31 +998,91 @@ function keyToDisplay(k) { if(k===todayKey()) return "Today"; const p=k.split("-
 function fmtMin(m) { if(m<60) return m+"m"; const h=Math.floor(m/60),r=m%60; return r>0?h+"h "+r+"m":h+"h"; }
 
 function defaultKidDoc() {
-  return { totalMinutes:0, completedToday:[], dailyLog:{}, redeemLog:{}, pendingRedemptions:[], lastDate:todayKey(), streakDays:0, bankBalance:0, bankHistory:[], customTasks:[], customRewards:[] };
+  return { totalMinutes:0, completedToday:[], dailyLog:{}, redeemLog:{}, pendingRedemptions:[], lastDate:todayKey(), streakDays:0, bankBalance:0, bankHistory:[], customTasks:[], customRewards:[], deletedTasks:[] };
 }
+
+
+// ===== AUTH STATE =====
+let currentUser = null;
+let familyId = null;
+let authMode = "signin";
+let inviteFieldVisible = false;
+const ADMIN_UID = "iRT7i1bnkXe98ijdMNDZJ2CeDhh1"; // set this after first login
 
 // ===== FIREBASE SYNC =====
 
-function startListening() {
-  // DEMO MODE: Load local sample data directly, no Firebase
-  kidData.cooper = JSON.parse(JSON.stringify(_demoData.cooper));
-  kidData.haylee = JSON.parse(JSON.stringify(_demoData.haylee));
-  configData = JSON.parse(JSON.stringify(_demoConfig));
-  setTimeout(() => {
+function familyCol(path) {
+  // All family data lives under families/{familyId}/...
+  return db.collection("families").doc(familyId).collection(path);
+}
+
+function startListening(autoKid) {
+  if (!familyId) return;
+  // Unsubscribe any existing listeners
+  unsubscribers.forEach(fn => fn());
+  unsubscribers = [];
+
+  // Ensure docs exist
+  ["cooper","haylee"].forEach(function(kid) {
+    familyCol("kids").doc(kid).get().then(function(snap) {
+      if (!snap.exists) familyCol("kids").doc(kid).set(defaultKidDoc());
+    }).catch(()=>{});
+  });
+  familyCol("config").doc("settings").get().then(function(snap) {
+    if (!snap.exists) familyCol("config").doc("settings").set({ parentPin: null });
+  }).catch(()=>{});
+
+  function hydrateKid(snap, kid) {
+    var d = snap.exists ? snap.data() : defaultKidDoc();
+    if (!d.pendingRedemptions) d.pendingRedemptions = [];
+    if (!d.dailyLog) d.dailyLog = {};
+    if (!d.redeemLog) d.redeemLog = {};
+    if (!d.completedToday) d.completedToday = [];
+    if (d.bankBalance === undefined) d.bankBalance = 0;
+    if (!d.bankHistory) d.bankHistory = [];
+    if (!d.customTasks) d.customTasks = [];
+    if (!d.customRewards) d.customRewards = [];
+    if (!d.deletedTasks) d.deletedTasks = [];
+    return d;
+  }
+
+  unsubscribers.push(
+    familyCol("kids").doc("cooper").onSnapshot(function(snap) {
+      kidData.cooper = hydrateKid(snap, "cooper");
+      checkNewDayRemote("cooper");
+      onDataUpdate();
+    }, function(err) { console.error("Cooper err:", err); setSyncStatus(false); }),
+    familyCol("kids").doc("haylee").onSnapshot(function(snap) {
+      kidData.haylee = hydrateKid(snap, "haylee");
+      checkNewDayRemote("haylee");
+      onDataUpdate();
+    }, function(err) { console.error("Haylee err:", err); setSyncStatus(false); }),
+    familyCol("config").doc("settings").onSnapshot(function(snap) {
+      configData = snap.exists ? snap.data() : { parentPin: null };
+      onDataUpdate();
+    }, function(err) { console.error("Config err:", err); setSyncStatus(false); })
+  );
+
+  setTimeout(function() {
     document.getElementById("screen-loading").classList.add("hidden");
-    document.getElementById("screen-profiles").classList.remove("hidden");
-    setSyncStatus(true);
-  }, 600);
+    if (autoKid && KIDS_META[autoKid]) {
+      currentProfile = autoKid;
+      enterApp();
+    } else if (!currentProfile) {
+      renderProfileCards();
+      document.getElementById("screen-profiles").classList.remove("hidden");
+    }
+  }, 1500);
 }
 
 function saveKid(kid) {
-  // DEMO MODE: changes stay in memory only, not persisted
+  const d = kidData[kid];
+  familyCol("kids").doc(kid).set(d, {merge:true}).catch(e => console.error("Save error:", e));
   setSyncStatus(true);
-  onDataUpdate();
 }
 
 function saveConfig() {
-  // DEMO MODE: no-op
+  familyCol("config").doc("settings").set(configData, {merge:true}).catch(e => console.error("Config save error:", e));
 }
 
 function checkNewDayRemote(kid) {
@@ -750,11 +1100,11 @@ function checkNewDayRemote(kid) {
 function setSyncStatus(online) {
   const dot = document.getElementById("sync-dot");
   const label = document.getElementById("sync-label");
-  if (dot) dot.className = "sync-dot";
-  if (label) label.textContent = "Demo Mode";
+  if (dot) dot.className = "sync-dot" + (online ? "" : " offline");
+  if (label) label.textContent = online ? "Synced" : "Offline";
 }
 
-let loaded = { cooper: true, haylee: true, config: true };
+let loaded = { cooper: false, haylee: false, config: false };
 function onDataUpdate() {
   if (kidData.cooper) loaded.cooper = true;
   if (kidData.haylee) loaded.haylee = true;
@@ -769,25 +1119,415 @@ function onDataUpdate() {
   // Only re-render if we're actually in the app
   if (!currentProfile) return;
   try {
-    if (currentProfile === "parent") renderParentDashboard();
+    if (isParentProfile(currentProfile)) renderParentDashboard();
     else if (currentTab === "tracker") renderTracker();
     else if (currentTab === "calendar") renderCalendar();
   } catch(e) { console.error("Render error:", e); }
 }
 
+
+// ===== KID ACCESS TOKENS =====
+
+function generateKidToken(kid) {
+  var token = Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 10);
+  return familyCol("kidTokens").doc(kid).set({
+    token: token, kid: kid, familyId: familyId, createdAt: Date.now()
+  }).then(function() { return token; });
+}
+
+function renderKidLinks() {
+  var el = document.getElementById("kid-links-container");
+  if (!el) return;
+  if (currentProfile !== "parent") { el.innerHTML = ""; return; }
+  el.innerHTML = '<div style="opacity:0.4;font-size:13px;padding:8px 0">Loading...</div>';
+
+  var promises = ["cooper","haylee"].map(function(kid) {
+    return familyCol("kidTokens").doc(kid).get().then(function(snap) {
+      return { kid: kid, token: snap.exists ? snap.data().token : null };
+    });
+  });
+
+  Promise.all(promises).then(function(results) {
+    el.innerHTML = results.map(function(r) {
+      var meta = KIDS_META[r.kid];
+      var url = r.token
+        ? window.location.origin + "?kid=" + r.kid + "&token=" + r.token
+        : null;
+      return '<div class="kid-link-box">'
+        + '<h4>' + meta.emoji + ' ' + meta.name + '</h4>'
+        + (url
+          ? '<div class="kid-link-row">'
+            + '<div class="kid-link-url">' + url + '</div>'
+            + '<button class="kid-link-btn" data-url="' + url + '" onclick="copyKidLink(this)">📋 Copy</button>'
+            + '<button class="kid-link-btn secondary" onclick="regenKidToken(\'' + r.kid + '\')">&#x21bb;</button>'
+            + '</div>'
+          : '<button class="kid-link-btn" onclick="regenKidToken(\'' + r.kid + '\')">Generate Link</button>'
+        )
+        + '</div>';
+    }).join('');
+  });
+}
+
+function copyKidLink(btn) {
+  navigator.clipboard.writeText(btn.dataset.url).then(function() {
+    var orig = btn.textContent;
+    btn.textContent = "✓ Copied!";
+    setTimeout(function() { btn.textContent = orig; }, 2000);
+  });
+}
+
+function regenKidToken(kid) {
+  var el = document.getElementById("kid-links-container");
+  generateKidToken(kid).then(function() { renderKidLinks(); });
+}
+
+async function checkKidToken() {
+  var params = new URLSearchParams(window.location.search);
+  var kid = params.get("kid");
+  var token = params.get("token");
+  if (!kid || !token) return false;
+
+  try {
+    // Find the family that owns this token
+    var snap = await db.collection("families").get();
+    for (var fdoc of snap.docs) {
+      var tsnap = await fdoc.ref.collection("kidTokens").doc(kid).get();
+      if (tsnap.exists && tsnap.data().token === token) {
+        familyId = fdoc.id;
+        currentUser = { uid: "kid-" + kid, isKid: true };
+        // Hide auth, go straight to kid profile
+        document.getElementById("screen-auth").classList.add("hidden");
+        document.getElementById("screen-loading").classList.remove("hidden");
+        startListening(kid);
+        // Clean URL
+        window.history.replaceState({}, "", window.location.pathname);
+        return true;
+      }
+    }
+  } catch(e) {
+    console.error("Token check error:", e);
+  }
+  return false;
+}
+
+
+// ===== ADMIN DASHBOARD =====
+
+var _adminFamilies = [];
+
+function switchToFamilyApp() {
+  // Resolve family and go to app without signing out
+  document.getElementById("screen-admin").classList.add("hidden");
+  document.getElementById("screen-loading").classList.remove("hidden");
+  db.collection("users").doc(currentUser.uid).get().then(function(snap) {
+    if (snap.exists && snap.data().familyId) {
+      familyId = snap.data().familyId;
+      startListening();
+    } else {
+      var name = currentUser.displayName || currentUser.email.split("@")[0];
+      createNewFamily(currentUser, name + "'s Family").then(function(){
+        familyId = currentUser.uid;
+        startListening();
+      });
+    }
+  }).catch(function(e){
+    console.error("switchToFamilyApp error:", e);
+    document.getElementById("screen-loading").classList.add("hidden");
+    document.getElementById("screen-admin").classList.remove("hidden");
+  });
+}
+
+function switchToAdmin() {
+  unsubscribers.forEach(function(fn){ fn(); }); unsubscribers = [];
+  currentProfile = null; currentTab = "tracker";
+  ["screen-app","screen-profiles","screen-loading"].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.classList.add("hidden");
+  });
+  showAdminDashboard();
+}
+
+
+function isAdmin() {
+  return currentUser && ADMIN_UID !== "__REPLACE_WITH_YOUR_UID__" && currentUser.uid === ADMIN_UID;
+}
+
+function showAdminDashboard() {
+  ["screen-loading","screen-auth","screen-profiles","screen-app"].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.classList.add("hidden");
+  });
+  document.getElementById("screen-admin").classList.remove("hidden");
+  loadAdminFamilies();
+}
+
+function loadAdminFamilies() {
+  db.collection("families").get().then(function(snap) {
+    _adminFamilies = [];
+    snap.forEach(function(doc) { _adminFamilies.push(Object.assign({ id: doc.id }, doc.data())); });
+    renderAdminStats();
+    renderFamilyList();
+  }).catch(function() {
+    document.getElementById("admin-family-list").innerHTML = '<div class="admin-empty">Could not load families. Check Firestore rules.</div>';
+  });
+}
+
+function renderAdminStats() {
+  var now = Date.now();
+  var d7 = 7*24*60*60*1000, d30 = 30*24*60*60*1000;
+  document.getElementById("stat-families").textContent = _adminFamilies.length;
+  document.getElementById("stat-active").textContent = _adminFamilies.filter(function(f){ return f.lastActive && (now-f.lastActive)<d7; }).length;
+  document.getElementById("stat-new").textContent = _adminFamilies.filter(function(f){ return f.createdAt && (now-f.createdAt)<d30; }).length;
+}
+
+function renderFamilyList() {
+  var el = document.getElementById("admin-family-list");
+  var q = (document.getElementById("admin-search").value || "").toLowerCase();
+  var list = _adminFamilies.filter(function(f) {
+    if (!q) return true;
+    return (f.familyName||"").toLowerCase().includes(q) || (f.ownerEmail||"").toLowerCase().includes(q);
+  });
+  if (!list.length) { el.innerHTML = '<div class="admin-empty">No families found</div>'; return; }
+  var now = Date.now(), d7 = 7*24*60*60*1000;
+  el.innerHTML = list.map(function(f) {
+    var active = f.lastActive && (now-f.lastActive)<d7;
+    var badge = active ? '<span class="fc-badge">Active</span>' : '<span class="fc-badge inactive">Inactive</span>';
+    var created = f.createdAt ? new Date(f.createdAt).toLocaleDateString() : "Unknown";
+    var seen = f.lastActive ? timeAgo(f.lastActive) : "Never";
+    return '<div class="family-card">'
+      + '<div class="fc-name">' + escapeHtml(f.familyName||"Unnamed Family") + badge + '</div>'
+      + '<div class="fc-meta">'
+      + '<span>✉️ ' + escapeHtml(f.ownerEmail||"—") + '</span>'
+      + '<span>📅 ' + created + '</span>'
+      + '<span>👀 ' + seen + '</span>'
+      + (f.inviteCode ? '<span>🔗 ' + f.inviteCode + '</span>' : '')
+      + '</div></div>';
+  }).join('');
+}
+
+function timeAgo(ts) {
+  var diff = Date.now()-ts, m=Math.floor(diff/60000);
+  if (m<60) return m+"m ago";
+  var h=Math.floor(m/60); if (h<24) return h+"h ago";
+  return Math.floor(h/24)+"d ago";
+}
+
+// ===== AUTH FUNCTIONS =====
+
+function familyAccess() {
+  // Sign in anonymously so Firestore rules pass, then load the family
+  firebase.auth().signInAnonymously().then(function(cred) {
+    // Anonymous user — load the family data directly using the owner's familyId
+    currentUser = cred.user;
+    familyId = "iRT7i1bnkXe98ijdMNDZJ2CeDhh1";
+    document.getElementById("screen-auth").classList.add("hidden");
+    document.getElementById("screen-loading").classList.remove("hidden");
+    startListening();
+  }).catch(function(e) {
+    document.getElementById("auth-error").textContent = "Family access failed — " + e.message;
+  });
+}
+
+
+function switchAuthTab(mode) {
+  authMode = mode;
+  document.getElementById("tab-signin").classList.toggle("active", mode==="signin");
+  document.getElementById("tab-signup").classList.toggle("active", mode==="signup");
+  document.getElementById("auth-submit-btn").textContent = mode==="signin" ? "Sign In" : "Create Account";
+  document.getElementById("auth-name-field").classList.toggle("hidden", mode==="signin");
+  document.getElementById("invite-toggle").style.display = mode==="signup" ? "" : "none";
+  if (mode==="signin") { document.getElementById("auth-invite-field").classList.add("hidden"); inviteFieldVisible=false; }
+  document.getElementById("auth-error").textContent = "";
+}
+
+function toggleInviteField() {
+  inviteFieldVisible = !inviteFieldVisible;
+  document.getElementById("auth-invite-field").classList.toggle("hidden", !inviteFieldVisible);
+}
+
+function authSubmit() {
+  var email = document.getElementById("auth-email").value.trim();
+  var password = document.getElementById("auth-password").value;
+  var errEl = document.getElementById("auth-error");
+  var btn = document.getElementById("auth-submit-btn");
+  errEl.textContent = "";
+  if (!email || !password) { errEl.textContent = "Please enter email and password."; return; }
+  btn.disabled = true;
+  if (authMode==="signin") {
+    firebase.auth().signInWithEmailAndPassword(email, password)
+      .catch(function(e){ errEl.textContent=friendlyAuthError(e.code); btn.disabled=false; });
+  } else {
+    var inviteCode = document.getElementById("auth-invite-code").value.trim().toUpperCase();
+    firebase.auth().createUserWithEmailAndPassword(email, password)
+      .then(function(cred){
+        var familyName = document.getElementById("auth-family-name").value.trim() || "My Family";
+        return setupNewUser(cred.user, familyName, inviteCode);
+      })
+      .catch(function(e){ errEl.textContent=friendlyAuthError(e.code); btn.disabled=false; });
+  }
+}
+
+function authGoogle() {
+  // Store invite code in sessionStorage before redirect
+  var inviteCode = document.getElementById("auth-invite-code").value.trim().toUpperCase();
+  if (inviteCode) sessionStorage.setItem("pendingInviteCode", inviteCode);
+  var provider = new firebase.auth.GoogleAuthProvider();
+  firebase.auth().signInWithRedirect(provider);
+}
+
+function handleGoogleRedirect() {
+  firebase.auth().getRedirectResult().then(function(result) {
+    if (result && result.user) {
+      var isNew = result.additionalUserInfo && result.additionalUserInfo.isNewUser;
+      if (isNew) {
+        var inviteCode = sessionStorage.getItem("pendingInviteCode") || "";
+        sessionStorage.removeItem("pendingInviteCode");
+        return setupNewUser(result.user, result.user.displayName || "My Family", inviteCode);
+      }
+    }
+  }).catch(function(e) {
+    document.getElementById("auth-error").textContent = friendlyAuthError(e.code);
+  });
+}
+
+function friendlyAuthError(code) {
+  var m = {
+    "auth/email-already-in-use": "That email is already registered. Try signing in.",
+    "auth/wrong-password": "Incorrect password.",
+    "auth/user-not-found": "No account found with that email.",
+    "auth/weak-password": "Password must be at least 6 characters.",
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/too-many-requests": "Too many attempts — try again later.",
+    "auth/popup-closed-by-user": "Sign-in cancelled.",
+    "auth/invalid-credential": "Incorrect email or password.",
+  };
+  return m[code] || "Something went wrong. Please try again.";
+}
+
+function setupNewUser(user, familyName, inviteCode) {
+  if (inviteCode && inviteCode.length===6) {
+    return db.collection("familyCodes").doc(inviteCode).get().then(function(snap) {
+      if (snap.exists && snap.data().familyId) {
+        familyId = snap.data().familyId;
+        return db.collection("families").doc(familyId).collection("members").doc(user.uid).set({
+          uid: user.uid, email: user.email, joinedAt: Date.now(), role: "parent"
+        }).then(function(){
+          return db.collection("users").doc(user.uid).set({ familyId: familyId, email: user.email });
+        });
+      } else {
+        document.getElementById("auth-error").textContent = "Invite code not found — creating a new family instead.";
+        return createNewFamily(user, familyName);
+      }
+    });
+  }
+  return createNewFamily(user, familyName);
+}
+
+function createNewFamily(user, familyName) {
+  var fid = user.uid;
+  return db.collection("families").doc(fid).set({
+    familyName: familyName, ownerUid: user.uid, ownerEmail: user.email, createdAt: Date.now(),
+  }).then(function(){
+    return db.collection("users").doc(user.uid).set({ familyId: fid, email: user.email, familyName: familyName });
+  }).then(function(){
+    return generateInviteCode(fid);
+  });
+}
+
+function resolveFamily(user) {
+  if (isAdmin()) { showAdminDashboard(); return; }
+  db.collection("users").doc(user.uid).get().then(function(snap) {
+    if (snap.exists && snap.data().familyId) {
+      familyId = snap.data().familyId;
+      db.collection("families").doc(familyId).set({ lastActive: Date.now() }, { merge: true }).catch(function(){});
+      startListening();
+    } else {
+      var name = user.displayName || user.email.split("@")[0];
+      createNewFamily(user, name + "'s Family").then(function(){
+        familyId = user.uid;
+        startListening();
+      });
+    }
+  }).catch(function(e){
+    console.error("resolveFamily error:", e);
+    document.getElementById("screen-loading").classList.add("hidden");
+    document.getElementById("screen-auth").classList.remove("hidden");
+  });
+}
+
+// ===== INVITE CODES =====
+
+function generateInviteCode(fid) {
+  var code = Math.random().toString(36).substring(2,8).toUpperCase();
+  return db.collection("familyCodes").doc(code).set({ familyId: fid, createdAt: Date.now() })
+    .then(function(){
+      return db.collection("families").doc(fid).set({ inviteCode: code }, { merge: true });
+    });
+}
+
+function renderInviteCode() {
+  var el = document.getElementById("invite-code-display");
+  if (!el) return;
+  if (currentProfile !== "parent") { el.innerHTML = ""; return; }
+  db.collection("families").doc(familyId).get().then(function(snap) {
+    var code = snap.exists ? snap.data().inviteCode : null;
+    if (!code) {
+      el.innerHTML = '<button class="add-btn" onclick="generateInviteCode(familyId).then(renderInviteCode)">Generate Invite Code</button>';
+      return;
+    }
+    el.innerHTML = '<div class="invite-code-box">'
+      + '<div class="icb-hint">Share this code with another parent to join your family</div>'
+      + '<div class="icb-code">' + code + '</div>'
+      + '<div class="icb-actions">'
+      + '<button class="icb-copy" data-code="' + code + '" onclick="copyInviteCode(this)">📋 Copy Code</button>'
+      + '<button class="icb-regen" onclick="regenInviteCode()">↻ New Code</button>'
+      + '</div></div>';
+  });
+}
+
+function copyInviteCode(btn) {
+  navigator.clipboard.writeText(btn.dataset.code).then(function(){
+    btn.textContent = "✓ Copied!";
+    setTimeout(function(){ btn.textContent = "📋 Copy Code"; }, 2000);
+  });
+}
+
+function regenInviteCode() {
+  if (!confirm("Generate a new invite code? The old one will stop working.")) return;
+  generateInviteCode(familyId).then(renderInviteCode);
+}
+
+function signOut() {
+  unsubscribers.forEach(function(fn){ fn(); }); unsubscribers = [];
+  currentUser = null; familyId = null; currentProfile = null;
+  firebase.auth().signOut();
+  ["screen-app","screen-profiles","screen-loading","screen-admin"].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.classList.add("hidden");
+  });
+  document.getElementById("screen-auth").classList.remove("hidden");
+  document.getElementById("auth-error").textContent = "";
+}
+
 // ===== PROFILE & PIN =====
 
 function selectProfile(p) {
-  if (p === "parent") { showPinEntry(); return; }
+  if (isParentProfile(p)) { showPinEntry(p); return; }
   currentProfile = p;
   enterApp();
 }
 
-function showPinEntry() {
+var pinTarget = "parent";
+function showPinEntry(target) {
+  pinTarget = target || "parent";
   pinBuffer = "";
   document.getElementById("pin-overlay").classList.remove("hidden");
-  const isSetup = !configData.parentPin;
-  document.getElementById("pin-prompt").textContent = isSetup ? "Create a 4-digit PIN" : "Enter your 4-digit PIN";
+  if (pinTarget === "parent") {
+    var _isSetup = !configData.parentPin;
+    document.getElementById("pin-who-label").textContent = "Parent";
+    document.getElementById("pin-prompt").textContent = _isSetup ? "Create a 4-digit PIN" : "Enter your PIN";
+  } else {
+    var _spa = (configData.parentAccounts||[]).find(function(x){return x.id===pinTarget;});
+    document.getElementById("pin-who-label").textContent = _spa ? _spa.name : "Parent";
+    document.getElementById("pin-prompt").textContent = "Enter " + (_spa ? _spa.name+"'s" : "your") + " PIN";
+  }
   renderPinDots(); renderPinPad();
 }
 
@@ -822,19 +1562,30 @@ function pinPress(n) {
   renderPinDots();
   if (pinBuffer.length === 4) {
     setTimeout(() => {
-      if (!configData.parentPin) {
-        configData.parentPin = pinBuffer;
-        saveConfig();
-        currentProfile = "parent";
-        document.getElementById("pin-overlay").classList.add("hidden");
-        pinBuffer = ""; enterApp();
-      } else if (pinBuffer === configData.parentPin) {
-        currentProfile = "parent";
-        document.getElementById("pin-overlay").classList.add("hidden");
-        pinBuffer = ""; enterApp();
+      if (pinTarget === "parent") {
+        if (!configData.parentPin) {
+          configData.parentPin = pinBuffer; saveConfig();
+          currentProfile = "parent";
+          document.getElementById("pin-overlay").classList.add("hidden");
+          pinBuffer = ""; enterApp();
+        } else if (pinBuffer === configData.parentPin) {
+          currentProfile = "parent";
+          document.getElementById("pin-overlay").classList.add("hidden");
+          pinBuffer = ""; enterApp();
+        } else {
+          document.querySelectorAll("#pin-dots .pin-dot").forEach(d => d.className = "pin-dot error");
+          setTimeout(() => { pinBuffer = ""; renderPinDots(); }, 600);
+        }
       } else {
-        document.querySelectorAll("#pin-dots .pin-dot").forEach(d => d.className = "pin-dot error");
-        setTimeout(() => { pinBuffer = ""; renderPinDots(); }, 600);
+        var _subA = (configData.parentAccounts||[]).find(function(x){return x.id===pinTarget;});
+        if (_subA && pinBuffer === _subA.pin) {
+          currentProfile = pinTarget;
+          document.getElementById("pin-overlay").classList.add("hidden");
+          pinBuffer = ""; enterApp();
+        } else {
+          document.querySelectorAll("#pin-dots .pin-dot").forEach(d => d.className = "pin-dot error");
+          setTimeout(() => { pinBuffer = ""; renderPinDots(); }, 600);
+        }
       }
     }, 200);
   }
@@ -845,18 +1596,25 @@ function pinBack() { pinBuffer = pinBuffer.slice(0,-1); renderPinDots(); }
 function enterApp() {
   document.getElementById("screen-profiles").classList.add("hidden");
   document.getElementById("screen-app").classList.remove("hidden");
+  var adminBtn = document.getElementById("admin-switch-btn");
+  if (adminBtn) adminBtn.style.display = isAdmin() ? "" : "none";
 
-  if (currentProfile === "parent") {
-    document.getElementById("app-title").textContent = "Family Quest";
+  if (isParentProfile(currentProfile)) {
+    var _eaA = currentProfile==="parent" ? null : (configData.parentAccounts||[]).find(function(x){return x.id===currentProfile;});
+    document.getElementById("app-title").textContent = (_eaA?_eaA.name:"Parent") + " — Family Quest";
     document.getElementById("btn-tracker").textContent = "📊 Dashboard";
-    document.getElementById("btn-calendar").classList.add("hidden");
-    document.getElementById("btn-newday").classList.add("hidden");
+    ["btn-calendar","btn-whiteboard","btn-bonus"].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.add("hidden");});
+    var _canND = currentProfile==="parent"||(_eaA&&_eaA.perms&&_eaA.perms.newday);
+    document.getElementById("btn-newday").classList.toggle("hidden",!_canND);
     showTab("parent");
   } else {
     const kid = KIDS_META[currentProfile];
     document.getElementById("app-title").textContent = kid.name + "'s Quest";
     document.getElementById("btn-tracker").textContent = "🎯 Tasks";
     document.getElementById("btn-calendar").classList.remove("hidden");
+    if (document.getElementById("btn-whiteboard")) document.getElementById("btn-whiteboard").classList.remove("hidden");
+    if (document.getElementById("btn-bonus")) document.getElementById("btn-bonus").classList.remove("hidden");
+    if (document.getElementById("btn-calendar")) document.getElementById("btn-calendar").classList.remove("hidden");
     document.getElementById("btn-newday").classList.remove("hidden");
     showTab("tracker");
   }
@@ -866,26 +1624,47 @@ function logout() {
   currentProfile = null; currentTab = "tracker";
   document.getElementById("screen-app").classList.add("hidden");
   document.getElementById("screen-profiles").classList.remove("hidden");
+  renderProfileCards();
+}
+
+function signOut() {
+  unsubscribers.forEach(fn => fn()); unsubscribers = [];
+  currentUser = null; familyId = null; currentProfile = null;
+  firebase.auth().signOut();
+  document.getElementById("screen-app").classList.add("hidden");
+  document.getElementById("screen-profiles").classList.add("hidden");
+  document.getElementById("screen-loading").classList.add("hidden");
+  document.getElementById("screen-auth").classList.remove("hidden");
+  document.getElementById("auth-error").textContent = "";
 }
 
 // ===== TABS =====
 
 function showTab(t) {
   currentTab = t;
-  document.getElementById("view-tracker").classList.add("hidden");
-  document.getElementById("view-calendar").classList.add("hidden");
-  document.getElementById("view-parent").classList.add("hidden");
-  document.getElementById("btn-tracker").classList.remove("active");
-  document.getElementById("btn-calendar").classList.remove("active");
+  ["view-tracker","view-calendar","view-parent","view-whiteboard","view-bonus"].forEach(function(id) {
+    var el = document.getElementById(id); if (el) el.classList.add("hidden");
+  });
+  ["btn-tracker","btn-calendar","btn-whiteboard","btn-bonus"].forEach(function(id) {
+    var el = document.getElementById(id); if (el) el.classList.remove("active");
+  });
 
-  if (t==="tracker" && currentProfile!=="parent") {
+  if (t==="tracker" && !isParentProfile(currentProfile)) {
     document.getElementById("view-tracker").classList.remove("hidden");
     document.getElementById("btn-tracker").classList.add("active");
     renderTracker();
+  } else if (t==="bonus") {
+    document.getElementById("view-bonus").classList.remove("hidden");
+    var bb = document.getElementById("btn-bonus"); if (bb) bb.classList.add("active");
+    renderBonusBoard();
   } else if (t==="calendar") {
     document.getElementById("view-calendar").classList.remove("hidden");
     document.getElementById("btn-calendar").classList.add("active");
     selectedDateKey=null; renderCalendar();
+  } else if (t==="whiteboard") {
+    document.getElementById("view-whiteboard").classList.remove("hidden");
+    var wb = document.getElementById("btn-whiteboard"); if (wb) wb.classList.add("active");
+    renderWhiteboard();
   } else {
     document.getElementById("view-parent").classList.remove("hidden");
     document.getElementById("btn-tracker").classList.add("active");
@@ -918,7 +1697,7 @@ function updateRing() {
   else{btn.classList.add("hidden");}
   const pc=document.getElementById("pending-count");
   const pend=k.pendingRedemptions||[];
-  if(pend.length>0) pc.innerHTML='<div class="pending-tag">⏳ '+pend.length+" reward"+(pend.length>1?"s":"")+" waiting for Dad's approval</div>";
+  if(pend.length>0) pc.innerHTML='<div class="pending-tag">⏳ '+pend.length+" reward"+(pend.length>1?"s":"")+" waiting for approval</div>";
   else pc.innerHTML="";
 }
 
@@ -941,26 +1720,66 @@ function renderCatTabs() {
 
 function renderTasks() {
   const cat=CATEGORIES[activeCategory]; const k=kd(); if(!k) return;
-  // Merge default tasks with any custom tasks for this category
   const customTasks = (k.customTasks||[]).filter(t => t.category === activeCategory);
-  const allTasks = [...cat.items, ...customTasks];
+  const deleted = k.deletedTasks || [];
+  const allTasks = [...cat.items.filter(t => !deleted.includes(t.id)), ...customTasks];
   const c=document.getElementById("task-list");
   c.innerHTML=allTasks.map(task=>{
     const done=(k.completedToday||[]).some(x=>x.id===task.id);
     const isCustom = customTasks.some(ct => ct.id === task.id);
-    return '<button class="task-btn" data-id="'+task.id+'" '+(done?"disabled":"")+' style="background:'+(done?cat.color+"18":"rgba(255,255,255,0.04)")+";border:1.5px solid "+(done?cat.color+"44":"rgba(255,255,255,0.06)")+";opacity:"+(done?0.6:1)+';color:#e8e8f0"><div class="left"><div class="icon" style="background:'+(done?cat.color:"rgba(255,255,255,0.08)")+'">'+(done?"✓":cat.emoji)+'</div><span class="name">'+task.label+(isCustom?' <span style="font-size:10px;opacity:0.4">★</span>':'')+'</span></div><span class="mins" style="color:'+cat.color+'">+'+task.minutes+"m</span></button>";
+    const hasInstructions = task.instructions && task.instructions.trim();
+    const hintBadge = hasInstructions && !done ? ' <span style="font-size:10px;opacity:0.45">📋</span>' : '';
+    const nameHtml = '<span class="name">'+task.label+(isCustom?' <span style="font-size:10px;opacity:0.4">★</span>':'')+hintBadge+'</span>';
+    return '<button class="task-btn" data-id="'+task.id+'" '+(done?"disabled":"")+' style="background:'+(done?cat.color+"18":"rgba(255,255,255,0.04)")+";border:1.5px solid "+(done?cat.color+"44":"rgba(255,255,255,0.06)")+";opacity:"+(done?0.6:1)+';color:#e8e8f0"><div class="left"><div class="icon" style="background:'+(done?cat.color:"rgba(255,255,255,0.08)")+'">'+(done?"✓":cat.emoji)+'</div><div class="task-inner">'+nameHtml+'</div></div><span class="mins" style="color:'+cat.color+'">+'+task.minutes+"m</span></button>";
   }).join("");
   c.querySelectorAll(".task-btn:not([disabled])").forEach(b=>{
     b.addEventListener("click",()=>{
       const task=allTasks.find(t=>t.id===b.dataset.id);
-      if(task){completeTask(task,activeCategory);b.style.transform="scale(1.03)";setTimeout(()=>{b.style.transform="scale(1)"},300);}
+      if(task) openTaskDetail(task, activeCategory);
     });
   });
 }
 
+// Task detail sheet
+let _pendingTask = null;
+let _pendingCat = null;
+
+function openTaskDetail(task, catKey) {
+  _pendingTask = task;
+  _pendingCat = catKey;
+  const cat = CATEGORIES[catKey];
+  document.getElementById("tds-emoji").textContent = cat.emoji;
+  document.getElementById("tds-name").textContent = task.label;
+  document.getElementById("tds-reward").textContent = "+" + task.minutes + " minutes earned!";
+  const instBox = document.getElementById("tds-instructions");
+  const instText = document.getElementById("tds-instructions-text");
+  if (task.instructions && task.instructions.trim()) {
+    instText.textContent = task.instructions;
+    instBox.classList.remove("hidden");
+  } else {
+    instBox.classList.add("hidden");
+  }
+  document.getElementById("task-detail-overlay").classList.remove("hidden");
+}
+
+function cancelTaskDetail() {
+  document.getElementById("task-detail-overlay").classList.add("hidden");
+  _pendingTask = null; _pendingCat = null;
+}
+
+function confirmTaskDetail() {
+  if (!_pendingTask) return;
+  completeTask(_pendingTask, _pendingCat);
+  document.getElementById("task-detail-overlay").classList.add("hidden");
+  _pendingTask = null; _pendingCat = null;
+}
+
 function completeTask(task, catKey) {
   const k=kd();
-  const entry={id:task.id, label:task.label, minutes:task.minutes, category:catKey, timestamp:new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})};
+  const entry={id:task.id, label:task.label, minutes:task.minutes, category:catKey,
+    timestamp:new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),
+    note: ""
+  };
   k.totalMinutes += task.minutes;
   if(!k.completedToday) k.completedToday=[];
   k.completedToday.push(entry);
@@ -969,6 +1788,204 @@ function completeTask(task, catKey) {
   if(!k.dailyLog[key]) k.dailyLog[key]=[];
   k.dailyLog[key].push(entry);
   saveKid(currentProfile);
+}
+
+function escHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+// Note editing from history/calendar
+function editNote(kid, dateKey, entryId) {
+  const k = (kid === currentProfile) ? kd() : kidData[kid];
+  const log = (k.dailyLog||{})[dateKey]||[];
+  const entry = log.find(e => e.id === entryId);
+  if (!entry) return;
+  const pill = document.getElementById("note-pill-"+entryId);
+  const addLink = document.getElementById("note-add-"+entryId);
+  const existingWrap = document.getElementById("note-edit-"+entryId);
+  if (existingWrap) { existingWrap.remove(); if(pill) pill.style.display=""; if(addLink) addLink.style.display=""; return; }
+  if(pill) pill.style.display="none";
+  if(addLink) addLink.style.display="none";
+  const wrap = document.createElement("div");
+  wrap.className = "note-edit-wrap";
+  wrap.id = "note-edit-"+entryId;
+  const clearBtn = entry.note ? '<button class="note-clear-btn" data-kid="'+escHtml(kid)+'" data-date="'+escHtml(dateKey)+'" data-id="'+escHtml(entryId)+'" onclick="clearNoteFromBtn(this)">✕</button>' : '';
+  wrap.innerHTML = '<input class="note-edit-input" id="note-input-'+entryId+'" type="text" maxlength="100" placeholder="Add a note..." value="'+escHtml(entry.note||'')+'"><button class="note-save-btn" data-kid="'+escHtml(kid)+'" data-date="'+escHtml(dateKey)+'" data-id="'+escHtml(entryId)+'" onclick="saveNoteFromBtn(this)">Save</button>'+clearBtn;
+  const parent = pill ? pill.parentNode : (addLink ? addLink.parentNode : null);
+  if (parent) { parent.appendChild(wrap); setTimeout(()=>{ const inp=document.getElementById("note-input-"+entryId); if(inp) inp.focus(); }, 50); }
+}
+
+function saveNote(kid, dateKey, entryId) {
+  const input = document.getElementById("note-input-"+entryId);
+  if (!input) return;
+  const note = input.value.trim();
+  const k = (kid === currentProfile) ? kd() : kidData[kid];
+  const log = (k.dailyLog||{})[dateKey]||[];
+  const entry = log.find(e => e.id === entryId);
+  if (entry) { entry.note = note; saveKid(kid); }
+  if (isParentProfile(currentProfile)) renderParentDashboard();
+  else { selectedDateKey = dateKey; renderCalendar(); }
+}
+
+function clearNote(kid, dateKey, entryId) {
+  const k = (kid === currentProfile) ? kd() : kidData[kid];
+  const log = (k.dailyLog||{})[dateKey]||[];
+  const entry = log.find(e => e.id === entryId);
+  if (entry) { entry.note = ""; saveKid(kid); }
+  if (isParentProfile(currentProfile)) renderParentDashboard();
+  else { selectedDateKey = dateKey; renderCalendar(); }
+}
+
+
+// ===== BONUS CHORE BOARD =====
+
+const BONUS_CHORES = [
+  { id:"bonus-wash-car",     label:"Wash the car",             minutes:30, emoji:"🚗" },
+  { id:"bonus-mop-floors",   label:"Mop the floors",           minutes:25, emoji:"🧺" },
+  { id:"bonus-wipe-counters",label:"Wipe down all counters",   minutes:15, emoji:"🧽" },
+  { id:"bonus-clean-bath",   label:"Clean the bathroom",       minutes:20, emoji:"🚿" },
+  { id:"bonus-take-all-trash",label:"Take out all trash cans", minutes:10, emoji:"🗑️" },
+  { id:"bonus-sweep-porch",  label:"Sweep the porch/driveway", minutes:15, emoji:"🧹" },
+  { id:"bonus-organize",     label:"Organize a messy area",    minutes:20, emoji:"📦" },
+  { id:"bonus-wipe-windows", label:"Wipe down windows/mirrors",minutes:20, emoji:"🪟" },
+  { id:"bonus-fold-laundry", label:"Fold and put away laundry",minutes:20, emoji:"👕" },
+  { id:"bonus-clean-fridge", label:"Clean out the fridge",     minutes:20, emoji:"🧊" },
+];
+
+function getBonusState() {
+  if (!configData.bonusState) configData.bonusState = { claims: {}, customChores: [] };
+  if (!configData.bonusState.customChores) configData.bonusState.customChores = [];
+  return configData.bonusState;
+}
+
+function renderBonusBoard() {
+  const list = document.getElementById("bonus-task-list");
+  if (!list) return;
+  const state = getBonusState();
+  const claims = state.claims || {};
+  const deletedBuiltIn = state.deletedBuiltIn || [];
+  const allBonusChores = [...BONUS_CHORES.filter(c => !deletedBuiltIn.includes(c.id)), ...(state.customChores || [])];
+
+  let html = allBonusChores.map(chore => {
+    const claimedBy = claims[chore.id];
+    const isMe = claimedBy === currentProfile;
+    const isOther = claimedBy && !isMe;
+    const otherName = isOther ? (KIDS_META[claimedBy] ? KIDS_META[claimedBy].name : claimedBy) : "";
+
+    const badge = isMe
+      ? '<span class="bt-badge">✓ You grabbed it!</span>'
+      : isOther
+        ? '<span class="bt-badge">Grabbed by ' + otherName + '</span>'
+        : '';
+    const disabled = (isMe || isOther) ? "disabled" : "";
+    const extraClass = isMe ? " claimed-by-me" : "";
+
+    return '<button class="bonus-task-btn' + extraClass + '" data-id="' + chore.id + '" ' + disabled + '>'
+      + '<div class="bt-left"><span class="bt-emoji">' + chore.emoji + '</span>'
+      + '<span class="bt-name">' + chore.label + '</span></div>'
+      + '<div style="display:flex;align-items:center;gap:8px">' + badge
+      + '<span class="bt-mins">+' + chore.minutes + 'm</span></div></button>';
+  }).join('');
+
+  if (!html) html = '<div class="bonus-empty">All bonus chores claimed for today! 🎉</div>';
+  list.innerHTML = html;
+
+  list.querySelectorAll('.bonus-task-btn:not([disabled])').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const chore = BONUS_CHORES.find(c => c.id === btn.dataset.id);
+      if (chore) claimBonusChore(chore);
+    });
+  });
+}
+
+function claimBonusChore(chore) {
+  const state = getBonusState();
+  if (state.claims[chore.id]) return; // race guard
+  state.claims[chore.id] = currentProfile;
+  configData.bonusState = state;
+  saveConfig();
+  completeTask({ id: chore.id, label: chore.label, minutes: chore.minutes, instructions: '' }, 'bonus');
+  renderBonusBoard();
+}
+
+function resetBonusBoard() {
+  const state = getBonusState();
+  configData.bonusState = { claims: {}, customChores: state.customChores || [] };
+  saveConfig();
+  renderBonusBoard();
+}
+
+function addBonusCustomChore() {
+  const nameEl = document.getElementById("bonus-custom-name");
+  const minsEl = document.getElementById("bonus-custom-mins");
+  const emojiEl = document.getElementById("bonus-custom-emoji");
+  const name = nameEl.value.trim();
+  const mins = parseInt(minsEl.value);
+  const emoji = emojiEl.value.trim() || "⚡";
+  if (!name || !mins || mins < 1) return;
+  const state = getBonusState();
+  const id = "bonus-custom-" + Date.now();
+  state.customChores.push({ id, label: name, minutes: mins, emoji });
+  configData.bonusState = state;
+  saveConfig();
+  nameEl.value = ""; minsEl.value = ""; emojiEl.value = "";
+  renderBonusCustomList();
+  renderBonusBoard();
+}
+
+function removeBonusCustomChore(id) {
+  const state = getBonusState();
+  state.customChores = (state.customChores || []).filter(c => c.id !== id);
+  configData.bonusState = state;
+  saveConfig();
+  renderBonusCustomList();
+  renderBonusBoard();
+}
+
+function renderBonusCustomList() {
+  const el = document.getElementById("bonus-custom-list");
+  if (!el) return;
+  const state = getBonusState();
+  const custom = state.customChores || [];
+  const deletedBuiltIn = state.deletedBuiltIn || [];
+  const allBonus = [
+    ...BONUS_CHORES.map(c => Object.assign({}, c, { _builtIn: true })),
+    ...custom
+  ];
+  el.innerHTML = allBonus.map(c => {
+    const isDeleted = deletedBuiltIn.includes(c.id);
+    const actionBtn = c._builtIn
+      ? (isDeleted
+          ? '<button class="mtr-restore" data-bid="' + c.id + '" onclick="restoreBonusChore(this)">Restore</button>'
+          : '<button class="mtr-del" data-bid="' + c.id + '" onclick="deleteBonusChore(this)">Delete</button>')
+      : '<button class="mtr-del" data-bid="' + c.id + '" data-custom="1" onclick="deleteBonusChore(this)">Delete</button>';
+    return '<div class="mgmt-task-row' + (isDeleted ? ' is-deleted' : '') + '">'
+      + '<div class="mtr-info"><div class="mtr-name">' + c.emoji + ' ' + c.label + (isDeleted ? ' <span style="font-size:11px;opacity:0.4">(hidden)</span>' : '') + '</div></div>'
+      + '<span class="mtr-mins">+' + c.minutes + 'm</span>'
+      + actionBtn + '</div>';
+  }).join('') || '<p style="opacity:0.4;font-size:13px;padding:6px 0">No bonus chores yet</p>';
+}
+
+function deleteBonusChore(btn) {
+  const state = getBonusState();
+  const id = btn.dataset.bid;
+  if (btn.dataset.custom === '1') {
+    state.customChores = (state.customChores || []).filter(c => c.id !== id);
+  } else {
+    if (!state.deletedBuiltIn) state.deletedBuiltIn = [];
+    if (!state.deletedBuiltIn.includes(id)) state.deletedBuiltIn.push(id);
+  }
+  configData.bonusState = state;
+  saveConfig();
+  renderBonusCustomList();
+  renderBonusBoard();
+}
+
+function restoreBonusChore(btn) {
+  const state = getBonusState();
+  state.deletedBuiltIn = (state.deletedBuiltIn || []).filter(id => id !== btn.dataset.bid);
+  configData.bonusState = state;
+  saveConfig();
+  renderBonusCustomList();
+  renderBonusBoard();
 }
 
 function renderTracker() { updateRing(); renderBank(); renderTodayTags(); renderCatTabs(); renderTasks(); }
@@ -1015,10 +2032,11 @@ function renderCalendar() {
   for(let i=0;i<fd;i++) html+='<div class="cal-cell empty"></div>';
   for(let d=1;d<=dim;d++){
     const dk=dateToKey(calYear,calMonth,d);const log=(k.dailyLog||{})[dk]||[];const red=(k.redeemLog||{})[dk]||[];
-    const has=log.length>0||red.length>0;const tot=log.reduce((s,i)=>s+i.minutes,0);
+    const tasks=log.filter(e=>!e.type);const noteCount=log.filter(e=>e.type==="note").length;const has=tasks.length>0||red.length>0||noteCount>0;const tot=tasks.reduce((s,i)=>s+i.minutes,0);const noteOnly=noteCount>0&&tasks.length===0&&red.length===0;
     let cls="cal-cell";if(!has)cls+=" no-data";else cls+=" has-data";if(dk===tk)cls+=" is-today";if(dk===selectedDateKey)cls+=" selected";
     html+='<div class="'+cls+'" onclick="selectDay(\''+dk+'\')"><span>'+d+'</span>';
     if(has&&tot>0) html+='<span class="cal-mins">+'+tot+'</span>';
+    else if(noteOnly) html+='<span class="cal-mins" style="color:#2D9CDB">💬</span>';
     html+='</div>';
   }
   grid.innerHTML=html;renderDayDetail();
@@ -1029,11 +2047,19 @@ function selectDay(dk){selectedDateKey=selectedDateKey===dk?null:dk;renderCalend
 function renderDayDetail(){
   const w=document.getElementById("day-detail-wrap");if(!selectedDateKey){w.innerHTML="";return;}
   const k=kd();const log=(k.dailyLog||{})[selectedDateKey]||[];const red=(k.redeemLog||{})[selectedDateKey]||[];
-  if(log.length===0&&red.length===0){w.innerHTML='<div class="day-detail"><p style="text-align:center;opacity:0.4;font-size:14px">No activity</p></div>';return;}
-  const tot=log.reduce((s,i)=>s+i.minutes,0);
-  let h='<div class="day-detail"><h4>📅 '+keyToDisplay(selectedDateKey)+'</h4><div class="day-total">'+log.length+' task'+(log.length!==1?'s':'')+' · '+fmtMin(tot)+' earned</div>';
-  log.forEach(i=>{const cat=CATEGORIES[i.category]||{emoji:"⭐",color:"#9B59B6"};h+='<div class="day-item"><span>'+cat.emoji+' '+i.label+(i.timestamp?'<span class="time">'+i.timestamp+'</span>':'')+'</span><span class="earned">+'+i.minutes+'m</span></div>';});
+  const taskEntries=log.filter(e=>!e.type);const dayNoteEntries=log.filter(e=>e.type==="note");
+  if(taskEntries.length===0&&red.length===0&&dayNoteEntries.length===0){w.innerHTML='<div class="day-detail"><p style="text-align:center;opacity:0.4;font-size:14px">No activity</p></div>';return;}
+  const tot=taskEntries.reduce((s,i)=>s+i.minutes,0);
+  let h='<div class="day-detail"><h4>📅 '+keyToDisplay(selectedDateKey)+'</h4>'+(taskEntries.length>0?'<div class="day-total">'+taskEntries.length+' task'+(taskEntries.length!==1?'s':'')+' · '+fmtMin(tot)+' earned</div>':'');
+  const _dk=selectedDateKey; const _kid=currentProfile;
+  taskEntries.forEach(i=>{const cat=CATEGORIES[i.category]||{emoji:"⭐",color:"#9B59B6"};
+    const notePart = i.note
+      ? '<div class="note-pill" id="note-pill-'+i.id+'" onclick="editNote(\''+_kid+'\',\''+_dk+'\',\''+i.id+'\')">' + escHtml(i.note) + '</div>'
+      : '<span class="note-add-link" id="note-add-'+i.id+'" onclick="editNote(\''+_kid+'\',\''+_dk+'\',\''+i.id+'\')">+ add note</span>';
+    h+='<div class="day-item"><div><div>'+cat.emoji+' '+i.label+(i.timestamp?'<span class="time">'+i.timestamp+'</span>':'')+'</div>'+notePart+'</div><span class="earned">+'+i.minutes+'m</span></div>';
+  });
   red.forEach(i=>{h+='<div class="day-item"><span>'+(i.emoji||"🎁")+' '+i.label+'</span><span class="redeemed-item">-'+i.minutes+'m</span></div>';});
+  if(dayNoteEntries.length>0){h+='<div class="day-notes-section"><div class="day-notes-title">💬 Board Notes</div>';dayNoteEntries.forEach(function(n){var isDad=n.author==="parent";var meta=KIDS_META[currentProfile]||{};h+='<div class="day-note-entry '+(isDad?'dad-note':'kid-note')+'">'+'<div class="dne-author">'+(isDad?getParentDisplayName(n.author):(meta.emoji||'')+' '+(meta.name||''))+'</div>'+'<div class="dne-text">'+escHtml(n.text)+'</div></div>';});h+='</div>';}
   h+='</div>';w.innerHTML=h;
 }
 
@@ -1076,7 +2102,16 @@ function requestRedeem(milestone){
 // ===== PARENT DASHBOARD =====
 
 function renderParentDashboard(){
-  renderPendingApprovals(); renderKidSummaries(); renderMgmtToggles(); renderCustomTaskList(); renderCustomRewardList(); renderParentCalendar();
+  var _isMain=currentProfile==="parent";
+  var _subP=_isMain?null:(configData.parentAccounts||[]).find(function(x){return x.id===currentProfile;});
+  var _pp=_subP?(_subP.perms||{}):{approve:true,time:true,tasks:true,notes:true,newday:true};
+  renderPendingApprovals(); renderKidSummaries(); renderMgmtToggles(); renderCustomTaskList(); renderCustomRewardList(); renderParentCalendar(); renderWbParentSection(); renderParentAccountList(); renderInviteCode(); renderKidLinks();
+  if(!_isMain){
+    var _pal=document.getElementById("parent-acct-list");if(_pal){var _s=_pal.closest(".parent-section");if(_s)_s.style.display="none";}
+    if(!_pp.tasks){var _te=document.getElementById("task-list-chores");if(_te){var _ts=_te.closest(".parent-section");if(_ts)_ts.style.display="none";}}
+    if(!_pp.notes){var _we=document.getElementById("wb-parent-notes");if(_we){var _ws=_we.closest(".parent-section");if(_ws)_ws.style.display="none";}}
+    if(!_pp.approve){var _ae=document.getElementById("pending-list");if(_ae){var _as=_ae.closest(".parent-section");if(_as)_as.style.display="none";}}
+  }
 }
 
 function renderPendingApprovals(){
@@ -1179,6 +2214,8 @@ function renderPDayDetail(){
 
 function resetDay(){
   if(currentProfile==="parent") return;
+  var _rdA=(configData.parentAccounts||[]).find(function(x){return x.id===currentProfile;});
+  if(isParentProfile(currentProfile)&&(!_rdA||!_rdA.perms||!_rdA.perms.newday)) return;
   const k=kd();
   if(k.completedToday&&k.completedToday.length>0){
     k.streakDays=(k.streakDays||0)+1;
@@ -1222,7 +2259,7 @@ function directAddMinutes() {
   const key = todayKey();
   if(!k.dailyLog) k.dailyLog = {};
   if(!k.dailyLog[key]) k.dailyLog[key] = [];
-  k.dailyLog[key].push({ id:"dad-bonus-"+Date.now(), label:"Bonus from Dad: +"+mins+"m", minutes:mins, category:"bonus", timestamp: new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}) });
+  k.dailyLog[key].push({ id:"dad-bonus-"+Date.now(), label:"Bonus added: +"+mins+"m", minutes:mins, category:"bonus", timestamp: new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}) });
   saveKid(mgmtKidDirect);
   input.value = "";
 }
@@ -1236,7 +2273,7 @@ function directAddMoney() {
   k.bankBalance += amount;
   k.bankBalance = Math.round(k.bankBalance * 100) / 100;
   if(!k.bankHistory) k.bankHistory = [];
-  k.bankHistory.unshift({ amount:amount, date:todayKey(), label:"$"+amount.toFixed(2)+" added by Dad", id:Date.now() });
+  k.bankHistory.unshift({ amount:amount, date:todayKey(), label:"$"+amount.toFixed(2)+" added", id:Date.now() });
   saveKid(mgmtKidDirect);
   input.value = "";
 }
@@ -1252,7 +2289,7 @@ function directSubtractMinutes() {
   const key = todayKey();
   if(!k.dailyLog) k.dailyLog = {};
   if(!k.dailyLog[key]) k.dailyLog[key] = [];
-  k.dailyLog[key].push({ id:"dad-deduct-"+Date.now(), label:"Removed by Dad: -"+actual+"m", minutes: -actual, category:"bonus", timestamp: new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}) });
+  k.dailyLog[key].push({ id:"dad-deduct-"+Date.now(), label:"Removed: -"+actual+"m", minutes: -actual, category:"bonus", timestamp: new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}) });
   saveKid(mgmtKidDirect);
   input.value = "";
 }
@@ -1268,7 +2305,7 @@ function directSubtractMoney() {
   k.bankBalance -= actual;
   k.bankBalance = Math.round(k.bankBalance * 100) / 100;
   if(!k.bankHistory) k.bankHistory = [];
-  k.bankHistory.unshift({ amount: -actual, date:todayKey(), label:"$"+actual.toFixed(2)+" removed by Dad", id:Date.now() });
+  k.bankHistory.unshift({ amount: -actual, date:todayKey(), label:"$"+actual.toFixed(2)+" removed", id:Date.now() });
   saveKid(mgmtKidDirect);
   input.value = "";
 }
@@ -1279,15 +2316,17 @@ function addCustomTask() {
   const nameEl = document.getElementById("custom-task-name");
   const minsEl = document.getElementById("custom-task-mins");
   const catEl = document.getElementById("custom-task-cat");
+  const instEl = document.getElementById("custom-task-instructions");
   const name = nameEl.value.trim();
   const mins = parseInt(minsEl.value);
   const cat = catEl.value;
+  const instructions = instEl ? instEl.value.trim() : "";
   if(!name || !mins || mins < 1) return;
   const k = kidData[mgmtKidTask];
   if(!k.customTasks) k.customTasks = [];
-  k.customTasks.push({ id:"custom-"+Date.now(), label:name, minutes:mins, category:cat });
+  k.customTasks.push({ id:"custom-"+Date.now(), label:name, minutes:mins, category:cat, instructions });
   saveKid(mgmtKidTask);
-  nameEl.value = ""; minsEl.value = "";
+  nameEl.value = ""; minsEl.value = ""; if(instEl) instEl.value = "";
   renderCustomTaskList();
 }
 
@@ -1299,20 +2338,60 @@ function removeCustomTask(kid, taskId) {
   renderCustomTaskList();
 }
 
-function renderCustomTaskList() {
-  const el = document.getElementById("custom-task-list");
-  if(!el) return;
+function renderCustomTaskList() { renderAllTaskBoards(); }
+
+function renderAllTaskBoards() {
   const k = kidData[mgmtKidTask];
-  const tasks = k.customTasks || [];
-  if(tasks.length === 0) {
-    el.innerHTML = '<p style="opacity:0.4;font-size:13px;padding:8px 0">No custom tasks yet for '+KIDS_META[mgmtKidTask].name+'</p>';
-    return;
-  }
-  el.innerHTML = tasks.map(t => {
-    const cat = CATEGORIES[t.category];
-    return '<div class="custom-item"><span class="ci-info">'+(cat?cat.emoji:"•")+' '+t.label+'</span><span class="ci-mins">+'+t.minutes+'m</span><button class="ci-del" onclick="removeCustomTask(\''+mgmtKidTask+'\',\''+t.id+'\')">✕</button></div>';
-  }).join("");
+  if (!k) return;
+  const deleted = k.deletedTasks || [];
+  const customTasks = k.customTasks || [];
+
+  Object.entries(CATEGORIES).forEach(([catKey, cat]) => {
+    const el = document.getElementById("task-list-" + catKey);
+    if (!el) return;
+    const builtIn = cat.items.map(t => Object.assign({}, t, { _builtIn: true }));
+    const custom = customTasks.filter(t => t.category === catKey);
+    const all = [...builtIn, ...custom];
+    if (all.length === 0) { el.innerHTML = '<p style="opacity:0.4;font-size:13px;padding:6px 0">No tasks</p>'; return; }
+    el.innerHTML = all.map(t => {
+      const isDeleted = deleted.includes(t.id);
+      const instLine = t.instructions ? '<div class="mtr-inst">📋 ' + t.instructions + '</div>' : '';
+      const actionBtn = t._builtIn
+        ? (isDeleted
+            ? '<button class="mtr-restore" data-kid="' + mgmtKidTask + '" data-id="' + t.id + '" onclick="restoreTask(this)">Restore</button>'
+            : '<button class="mtr-del" data-kid="' + mgmtKidTask + '" data-id="' + t.id + '" onclick="deleteTask(this)">Delete</button>')
+        : '<button class="mtr-del" data-kid="' + mgmtKidTask + '" data-id="' + t.id + '" data-custom="1" onclick="deleteTask(this)">Delete</button>';
+      return '<div class="mgmt-task-row' + (isDeleted ? ' is-deleted' : '') + '">'
+        + '<div class="mtr-info"><div class="mtr-name">' + cat.emoji + ' ' + t.label + (isDeleted ? ' <span style="font-size:11px;opacity:0.4">(hidden)</span>' : '') + '</div>' + instLine + '</div>'
+        + '<span class="mtr-mins">+' + t.minutes + 'm</span>'
+        + actionBtn + '</div>';
+    }).join('');
+  });
 }
+
+function deleteTask(btn) {
+  const kid = btn.dataset.kid;
+  const id = btn.dataset.id;
+  const k = kidData[kid];
+  if (btn.dataset.custom === '1') {
+    k.customTasks = (k.customTasks || []).filter(t => t.id !== id);
+  } else {
+    if (!k.deletedTasks) k.deletedTasks = [];
+    if (!k.deletedTasks.includes(id)) k.deletedTasks.push(id);
+  }
+  saveKid(kid);
+  renderAllTaskBoards();
+}
+
+function restoreTask(btn) {
+  const kid = btn.dataset.kid;
+  const id = btn.dataset.id;
+  const k = kidData[kid];
+  k.deletedTasks = (k.deletedTasks || []).filter(d => d !== id);
+  saveKid(kid);
+  renderAllTaskBoards();
+}
+
 
 // --- Custom Rewards ---
 
@@ -1352,15 +2431,339 @@ function renderCustomRewardList() {
   }).join("");
 }
 
-// ===== INIT =====
-document.addEventListener("DOMContentLoaded", () => {
-  try {
-    startListening();
-  } catch(e) {
-    console.error("Init error:", e);
-    document.getElementById("screen-loading").classList.add("hidden");
-    document.getElementById("screen-profiles").classList.remove("hidden");
+
+function saveNoteFromBtn(btn) {
+  saveNote(btn.dataset.kid, btn.dataset.date, btn.dataset.id);
+}
+function clearNoteFromBtn(btn) {
+  clearNote(btn.dataset.kid, btn.dataset.date, btn.dataset.id);
+}
+
+function removeBonusChoreFromBtn(btn) {
+  removeBonusCustomChore(btn.dataset.bid);
+}
+
+// ===== WHITEBOARD =====
+
+var mgmtWbKidCurrent = "cooper";
+
+function getWb(kid) {
+  var k = kidData[kid];
+  if (!k) return [];
+  if (!k.whiteboard) k.whiteboard = [];
+  return k.whiteboard;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function formatWbTime(ts) {
+  if (!ts) return "";
+  var d = new Date(ts);
+  var now = new Date();
+  var diffMins = Math.floor((now - d) / 60000);
+  if (diffMins < 1) return "Just now";
+  if (diffMins < 60) return diffMins + "m ago";
+  var diffHrs = Math.floor(diffMins / 60);
+  if (diffHrs < 24) return diffHrs + "h ago";
+  return d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+}
+
+function renderWhiteboard() {
+  if (!currentProfile || currentProfile === "parent") return;
+  var kid = currentProfile;
+  var meta = KIDS_META[kid];
+  document.getElementById("wb-title").textContent = meta.emoji + " " + meta.name + "'s Board";
+  var k = kidData[kid];
+  var dk = todayKey();
+  var todayNotes = ((k && k.dailyLog && k.dailyLog[dk]) || []).filter(function(e) { return e.type === "note"; });
+  var el = document.getElementById("wb-notes");
+  if (!el) return;
+  if (todayNotes.length === 0) {
+    el.innerHTML = '<div class="wb-empty">Nothing yet today — write something or wait for a parent 💙</div>';
+    return;
   }
+  el.innerHTML = todayNotes.slice().reverse().map(function(n) {
+    var isDad = isParentProfile(n.author);
+    var delBtn = !isDad
+      ? '<button class="wb-note-del" data-kid="' + kid + '" data-id="' + n.id + '" onclick="deleteWbNote(this)">✕</button>'
+      : '';
+    return '<div class="wb-note ' + (isDad ? 'dad-note' : 'kid-note') + '">'
+      + '<div class="wb-note-body">'
+      + '<div class="wb-note-author">' + (isDad ? '💙' + (isParentProfile(n.author) ? ' ' + getParentDisplayName(n.author).slice(2) : ' Parent') + ' ': meta.emoji + ' ' + meta.name) + '</div>'
+      + '<div class="wb-note-text">' + escapeHtml(n.text) + '</div>'
+      + '<div class="wb-note-time">' + formatWbTime(n.ts) + '</div>'
+      + '</div>' + delBtn + '</div>';
+  }).join('');
+}
+
+function postWbNote() {
+  var el = document.getElementById("wb-input");
+  var text = el.value.trim();
+  if (!text || !currentProfile || currentProfile === "parent") return;
+  var k = kidData[currentProfile];
+  var dk = todayKey();
+  if (!k.dailyLog) k.dailyLog = {};
+  if (!k.dailyLog[dk]) k.dailyLog[dk] = [];
+  k.dailyLog[dk].push({ id: "wb-" + Date.now(), type: "note", text: text, author: currentProfile, ts: Date.now() });
+  saveKid(currentProfile);
+  el.value = "";
+  renderWhiteboard();
+}
+
+function deleteWbNote(btn) {
+  var kid = btn.dataset.kid;
+  var id = btn.dataset.id;
+  var k = kidData[kid];
+  if (!k) return;
+  var dk = todayKey();
+  var entries = (k.dailyLog && k.dailyLog[dk]) || [];
+  var note = entries.find(function(n) { return n.id === id; });
+  if (!note || note.author === "parent") return;
+  k.dailyLog[dk] = entries.filter(function(n) { return n.id !== id; });
+  saveKid(kid);
+  renderWhiteboard();
+}
+
+function renderWbParentSection() {
+  var toggle = document.getElementById("wb-parent-kid-toggle");
+  if (!toggle) return;
+  toggle.innerHTML = Object.entries(KIDS_META).filter(function(e) { return e[0] !== "parent"; }).map(function(e) {
+    var k = e[0], m = e[1];
+    var active = k === mgmtWbKidCurrent;
+    return '<button class="mgmt-kid-btn' + (active ? ' active' : '') + '" data-wbkid="' + k + '" onclick="mgmtWbKidCurrent=this.dataset.wbkid;renderWbParentNotes()">'
+      + m.emoji + ' ' + m.name + '</button>';
+  }).join('');
+  renderWbParentNotes();
+}
+
+function renderWbParentNotes() {
+  var toggle = document.getElementById("wb-parent-kid-toggle");
+  if (toggle) {
+    toggle.querySelectorAll('.mgmt-kid-btn').forEach(function(b) {
+      b.classList.toggle('active', b.dataset.wbkid === mgmtWbKidCurrent);
+    });
+  }
+  var el = document.getElementById("wb-parent-notes");
+  if (!el) return;
+  var k = kidData[mgmtWbKidCurrent];
+  var meta = KIDS_META[mgmtWbKidCurrent];
+  var allNotes = [];
+  if (k && k.dailyLog) {
+    Object.keys(k.dailyLog).sort().reverse().forEach(function(dk) {
+      (k.dailyLog[dk] || []).filter(function(e) { return e.type === "note"; }).slice().reverse().forEach(function(n) {
+        allNotes.push({ note: n, dateKey: dk });
+      });
+    });
+  }
+  if (allNotes.length === 0) {
+    el.innerHTML = '<p style="opacity:0.4;font-size:13px;padding:6px 0">No notes yet for ' + meta.name + '</p>';
+    return;
+  }
+  el.innerHTML = allNotes.map(function(item) {
+    var n = item.note; var dk = item.dateKey;
+    var isDad = isParentProfile(n.author);
+    var dateLabel = dk === todayKey() ? "Today" : keyToDisplay(dk);
+    return '<div class="mgmt-task-row">'
+      + '<div class="mtr-info">'
+      + '<div style="font-size:10px;opacity:0.35;margin-bottom:2px">' + dateLabel + '</div>'
+      + '<div class="mtr-name" style="font-weight:500">' + (isDad ? '💙' + (isParentProfile(n.author) ? ' ' + getParentDisplayName(n.author).slice(2) : ' Parent') + ' ': meta.emoji + ' ' + meta.name) + '</div>'
+      + '<div style="font-size:14px;margin-top:3px;opacity:0.85;white-space:pre-wrap">' + escapeHtml(n.text) + '</div>'
+      + '</div>'
+      + '<button class="mtr-del" data-kid="' + mgmtWbKidCurrent + '" data-id="' + n.id + '" data-datekey="' + dk + '" onclick="deleteWbNoteParent(this)">Delete</button>'
+      + '</div>';
+  }).join('');
+}
+
+function postWbParentNote() {
+  var el = document.getElementById("wb-parent-input");
+  var text = el.value.trim();
+  if (!text) return;
+  var k = kidData[mgmtWbKidCurrent];
+  if (!k) return;
+  var dk = todayKey();
+  if (!k.dailyLog) k.dailyLog = {};
+  if (!k.dailyLog[dk]) k.dailyLog[dk] = [];
+  k.dailyLog[dk].push({ id: "wb-" + Date.now(), type: "note", text: text, author: currentProfile, ts: Date.now() });
+  saveKid(mgmtWbKidCurrent);
+  el.value = "";
+  renderWbParentNotes();
+}
+
+function deleteWbNoteParent(btn) {
+  var kid = btn.dataset.kid;
+  var id = btn.dataset.id;
+  var dateKey = btn.dataset.datekey;
+  var k = kidData[kid];
+  if (!k || !k.dailyLog || !k.dailyLog[dateKey]) return;
+  k.dailyLog[dateKey] = k.dailyLog[dateKey].filter(function(n) { return n.id !== id; });
+  saveKid(kid);
+  renderWbParentNotes();
+}
+
+
+function isParentProfile(p) {
+  return p === "parent" || (p && typeof p === "string" && p.startsWith("parent-"));
+}
+
+function getParentDisplayName(authorId) {
+  if (!authorId || authorId === "parent") return "💙 Parent";
+  var a = (configData.parentAccounts || []).find(function(x) { return x.id === authorId; });
+  return a ? (a.emoji || "💙") + " " + a.name : "💙 Parent";
+}
+
+function renderProfileCards() {
+  var el = document.getElementById("profile-cards");
+  if (!el) return;
+  var html = "";
+  ["cooper","haylee"].forEach(function(k) {
+    var m = KIDS_META[k];
+    html += '<div class="profile-card ' + k + '" onclick="selectProfile(\'' + k + '\')">'
+      + '<div class="avatar">' + m.emoji + '</div><div class="pname">' + m.name + '</div></div>';
+  });
+  html += '<div class="profile-card parent-user" onclick="selectProfile(\'parent\')">'
+    + '<div class="avatar">🔒</div><div class="pname">Parent</div><div class="pname-sub">Main</div></div>';
+  (configData.parentAccounts || []).forEach(function(a) {
+    html += '<div class="profile-card parent-user" data-pid="' + a.id + '" onclick="selectProfile(this.dataset.pid)">'
+      + '<div class="avatar">' + (a.emoji || '👤') + '</div>'
+      + '<div class="pname">' + escapeHtml(a.name) + '</div>'
+      + '<div class="pname-sub">Parent</div></div>';
+  });
+  el.innerHTML = html;
+}
+
+var editingParentId = null;
+
+function openParentModal(id) {
+  editingParentId = id || null;
+  document.getElementById("parent-acct-modal").classList.remove("hidden");
+  if (id) {
+    var a = (configData.parentAccounts || []).find(function(x) { return x.id === id; });
+    if (!a) return;
+    document.getElementById("pam-title").textContent = "Edit Parent";
+    document.getElementById("pam-name").value = a.name;
+    document.getElementById("pam-emoji").value = a.emoji || "👤";
+    document.getElementById("pam-pin").value = a.pin;
+    var p = a.perms || {};
+    document.getElementById("perm-approve").checked = !!p.approve;
+    document.getElementById("perm-time").checked = !!p.time;
+    document.getElementById("perm-tasks").checked = !!p.tasks;
+    document.getElementById("perm-notes").checked = p.notes !== false;
+    document.getElementById("perm-newday").checked = !!p.newday;
+  } else {
+    document.getElementById("pam-title").textContent = "Add Parent";
+    document.getElementById("pam-name").value = "";
+    document.getElementById("pam-emoji").value = "👤";
+    document.getElementById("pam-pin").value = "";
+    document.getElementById("perm-approve").checked = false;
+    document.getElementById("perm-time").checked = false;
+    document.getElementById("perm-tasks").checked = false;
+    document.getElementById("perm-notes").checked = true;
+    document.getElementById("perm-newday").checked = false;
+  }
+}
+
+function closeParentModal() {
+  document.getElementById("parent-acct-modal").classList.add("hidden");
+  editingParentId = null;
+}
+
+function saveParentAccount() {
+  var name = document.getElementById("pam-name").value.trim();
+  var emoji = document.getElementById("pam-emoji").value.trim() || "👤";
+  var pin = String(document.getElementById("pam-pin").value).trim();
+  if (!name || pin.length !== 4 || isNaN(Number(pin))) { alert("Please enter a name and a 4-digit PIN."); return; }
+  if (!configData.parentAccounts) configData.parentAccounts = [];
+  var perms = {
+    approve: document.getElementById("perm-approve").checked,
+    time: document.getElementById("perm-time").checked,
+    tasks: document.getElementById("perm-tasks").checked,
+    notes: document.getElementById("perm-notes").checked,
+    newday: document.getElementById("perm-newday").checked,
+  };
+  if (editingParentId) {
+    var idx = configData.parentAccounts.findIndex(function(x) { return x.id === editingParentId; });
+    if (idx >= 0) configData.parentAccounts[idx] = { id: editingParentId, name: name, emoji: emoji, pin: pin, perms: perms };
+  } else {
+    configData.parentAccounts.push({ id: "parent-" + Date.now(), name: name, emoji: emoji, pin: pin, perms: perms });
+  }
+  saveConfig(); closeParentModal(); renderParentAccountList(); renderProfileCards();
+}
+
+function deleteParentAccount(id) {
+  if (!confirm("Remove this parent account?")) return;
+  configData.parentAccounts = (configData.parentAccounts || []).filter(function(x) { return x.id !== id; });
+  saveConfig(); renderParentAccountList(); renderProfileCards();
+}
+
+function renderParentAccountList() {
+  var el = document.getElementById("parent-acct-list");
+  if (!el) return;
+  var accounts = configData.parentAccounts || [];
+  if (accounts.length === 0) {
+    el.innerHTML = '<p style="opacity:0.4;font-size:13px;padding:6px 0 12px">No additional parents yet</p>';
+    return;
+  }
+  el.innerHTML = accounts.map(function(a, i) {
+    var p = a.perms || {};
+    var pl = [p.approve && "Approve", p.time && "Time", p.tasks && "Tasks", p.notes && "Notes", p.newday && "New Day"].filter(Boolean).join(", ") || "View only";
+    var eid = "pai-" + i;
+    return '<div class="parent-acct-item">'
+      + '<div class="pai-info"><div class="pai-name">' + (a.emoji||"👤") + " " + escapeHtml(a.name) + '</div>'
+      + '<div class="pai-role">' + pl + '</div></div>'
+      + '<div class="pai-actions">'
+      + '<button class="pai-edit" id="e-' + eid + '" onclick="handlePAEdit(this)">Edit</button>'
+      + '<button class="pai-del" id="d-' + eid + '" onclick="handlePADel(this)">Remove</button>'
+      + '</div></div>';
+  }).join('');
+  // Attach IDs to buttons after render
+  accounts.forEach(function(a, i) {
+    var eid = "pai-" + i;
+    var eb = document.getElementById("e-" + eid);
+    var db = document.getElementById("d-" + eid);
+    if (eb) eb.dataset.paid = a.id;
+    if (db) db.dataset.paid = a.id;
+  });
+}
+
+function handlePAEdit(btn) { openParentModal(btn.dataset.paid); }
+function handlePADel(btn) { deleteParentAccount(btn.dataset.paid); }
+
+
+// ===== INIT =====
+document.addEventListener("DOMContentLoaded", function() {
+  // Check for kid token in URL first
+  checkKidToken().then(function(handled) {
+    if (handled) return;
+    // Handle Google redirect result
+    handleGoogleRedirect();
+
+    // Show auth screen
+    document.getElementById("screen-loading").classList.add("hidden");
+    document.getElementById("screen-auth").classList.remove("hidden");
+
+    firebase.auth().onAuthStateChanged(function(user) {
+      if (user) {
+        currentUser = user;
+        var adminVisible = !document.getElementById("screen-admin").classList.contains("hidden");
+        var appVisible = !document.getElementById("screen-app").classList.contains("hidden");
+        var kidActive = currentUser && currentUser.isKid;
+        if (!adminVisible && !appVisible && !kidActive) {
+          document.getElementById("screen-auth").classList.add("hidden");
+          document.getElementById("screen-loading").classList.remove("hidden");
+          resolveFamily(user);
+        }
+      } else {
+        if (currentUser && currentUser.isKid) return; // don't interrupt kid session
+        currentUser = null; familyId = null;
+        ["screen-loading","screen-profiles","screen-app","screen-admin"].forEach(function(id){
+          var el=document.getElementById(id); if(el) el.classList.add("hidden");
+        });
+        document.getElementById("screen-auth").classList.remove("hidden");
+      }
+    });
+  });
 });
 
 // Global error handler — shows errors on screen for debugging
@@ -1383,5 +2786,26 @@ window.addEventListener("unhandledrejection", function(e) {
 window.addEventListener("online", () => setSyncStatus(true));
 window.addEventListener("offline", () => setSyncStatus(false));
 </script>
+<!-- Parent Account Modal -->
+<div id="parent-acct-modal" class="parent-modal hidden">
+  <div class="parent-modal-box">
+    <h3 id="pam-title">Add Parent</h3>
+    <div class="pm-field"><div class="pm-label">Name</div><input type="text" id="pam-name" placeholder="e.g. Mom, Grandma..." maxlength="20"></div>
+    <div class="pm-field"><div class="pm-label">Emoji</div><input type="text" id="pam-emoji" placeholder="👩" maxlength="2" style="width:70px"></div>
+    <div class="pm-field"><div class="pm-label">4-digit PIN</div><input type="number" id="pam-pin" placeholder="1234" style="width:120px"></div>
+    <div class="pm-field">
+      <div class="pm-label">Permissions</div>
+      <div class="perm-row"><span>✅ Approve reward requests</span><label class="perm-toggle"><input type="checkbox" id="perm-approve"><span class="perm-slider"></span></label></div>
+      <div class="perm-row"><span>⏱ Add / remove time &amp; money</span><label class="perm-toggle"><input type="checkbox" id="perm-time"><span class="perm-slider"></span></label></div>
+      <div class="perm-row"><span>🛠 Manage tasks &amp; rewards</span><label class="perm-toggle"><input type="checkbox" id="perm-tasks"><span class="perm-slider"></span></label></div>
+      <div class="perm-row"><span>📋 Post board notes</span><label class="perm-toggle"><input type="checkbox" id="perm-notes" checked><span class="perm-slider"></span></label></div>
+      <div class="perm-row"><span>🌅 Trigger New Day</span><label class="perm-toggle"><input type="checkbox" id="perm-newday"><span class="perm-slider"></span></label></div>
+    </div>
+    <div class="parent-modal-footer">
+      <button class="pm-cancel" onclick="closeParentModal()">Cancel</button>
+      <button class="pm-save" onclick="saveParentAccount()">Save</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
